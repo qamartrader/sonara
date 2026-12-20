@@ -79,7 +79,8 @@ function vkScript(codes) {
 }
 
 const VK = { WIN: 0x5b, LEFT: 0x25, RIGHT: 0x27, UP: 0x26, DOWN: 0x28,
-             VOL_UP: 0xaf, VOL_DOWN: 0xae, VOL_MUTE: 0xad };
+             VOL_UP: 0xaf, VOL_DOWN: 0xae, VOL_MUTE: 0xad,
+             MEDIA_PLAY_PAUSE: 0xb3, MEDIA_NEXT: 0xb0, MEDIA_PREV: 0xb1 };
 
 /**
  * Build the PowerShell command for an action, or null when the action
@@ -125,6 +126,25 @@ function buildCommand(action, options = {}) {
       const code = action.direction === 'up' ? VK.VOL_UP
         : action.direction === 'down' ? VK.VOL_DOWN : VK.VOL_MUTE;
       return vkScript([code]);
+    }
+    case 'media': {
+      const code = action.action === 'next' ? VK.MEDIA_NEXT
+        : action.action === 'previous' ? VK.MEDIA_PREV
+        : VK.MEDIA_PLAY_PAUSE;
+      return vkScript([code]);
+    }
+    case 'brightness': {
+      const delta = action.direction === 'down' ? -10 : 10;
+      // Laptop panels expose WMI brightness; external monitors may not,
+      // in which case PowerShell errors and the shell reports it honestly.
+      return [
+        '$m = Get-WmiObject -Namespace root/WMI -Class WmiMonitorBrightness;',
+        '$methods = Get-WmiObject -Namespace root/WMI ' +
+          '-Class WmiMonitorBrightnessMethods;',
+        `if ($m -and $methods) { $level = [Math]::Max(0, ` +
+          `[Math]::Min(100, $m.CurrentBrightness + (${delta}))); ` +
+          '$methods.WmiSetBrightness(1, $level) }',
+      ].join(' ');
     }
     case 'window_arrange': {
       if (action.position === 'left') return vkScript([VK.WIN, VK.LEFT]);
@@ -178,6 +198,12 @@ class Executor {
       return { status: 'approved_manual', action };
     }
     if (action.type === 'note') return { status: 'note_saved', action };
+    if (action.type === 'timer') {
+      // The shell owns the countdown + notification; never block here.
+      return action.minutes
+        ? { status: 'timer_set', action, minutes: action.minutes }
+        : { status: 'unsupported', action, reason: 'minutes_missing' };
+    }
     const command = buildCommand(action);
     if (!command) return { status: 'unsupported', action };
     if (this.dryRun) return { status: 'dry_run', action, command };
