@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Sonara</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="bar">
+    <div class="row">
+      <span class="logo" aria-hidden="true">🎙️</span>
+      <input id="cmd" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Bolo ya likho…  masalan: Chrome kholo" />
+      <button id="mic" title="Bol kar command do">Mic</button>
+      <button id="stop" title="Roko (Esc)">Roko</button>
+    </div>
+    <div class="chips">
+      <button data-cmd="Chrome kholo">Chrome kholo</button>
+      <button data-cmd="Screenshot lo">Screenshot lo</button>
+      <button data-cmd="Neeche scroll karo">Neeche scroll karo</button>
+      <button data-cmd="Awaz barhao">Awaz barhao</button>
+      <button data-cmd="Note banao kal meeting hai">Note banao…</button>
+    </div>
+    <p id="status" role="status">Ctrl+Space se bar khulta/band hota hai · Esc = sab roko</p>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

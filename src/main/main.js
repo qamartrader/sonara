@@ -1,0 +1,78 @@
+'use strict';
+/**
+ * Sonara — Electron main process.
+ * Floating command bar (Ctrl+Space), Esc stops everything,
+ * risky actions ask first. Local commands need no API key.
+ */
+const { app, BrowserWindow, globalShortcut, ipcMain, dialog } =
+  require('electron');
+const path = require('node:path');
+const fs = require('node:fs');
+const { parseCommand } = require('../parser/parser');
+const { Executor } = require('../executor/executor');
+
+let win = null;
+const executor = new Executor({
+  approve: async (action) => {
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'warning',
+      buttons: ['Nahi, roko', 'Haan, aage barho'],
+      defaultId: 0,
+      cancelId: 0,
+      title: 'Sonara — ijazat',
+      message: `Ye kaam risky hai: "${action.raw}"`,
+      detail: 'Sonara send / delete / khareedari / payment khud ' +
+        'nahi karta. Haan kaho to bhi aakhri click tumhe khud karna hoga.',
+    });
+    return response === 1;
+  },
+});
+
+function saveNote(text) {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'notes.txt');
+  fs.appendFileSync(file, `[${new Date().toISOString()}] ${text}\n`, 'utf8');
+  return file;
+}
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 640,
+    height: 220,
+    frame: false,
+    resizable: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+  win.on('blur', () => win.hide());
+}
+
+app.whenReady().then(() => {
+  createWindow();
+  globalShortcut.register('Control+Space', () => {
+    if (win.isVisible()) win.hide();
+    else { executor.reset(); win.show(); win.focus(); }
+  });
+  globalShortcut.register('Escape', () => executor.stop());
+});
+
+app.on('will-quit', () => globalShortcut.unregisterAll());
+app.on('window-all-closed', () => app.quit());
+
+ipcMain.handle('sonara:command', async (_event, text) => {
+  const action = parseCommand(text);
+  if (action.type === 'note' && action.text) {
+    return { status: 'note_saved', action, file: saveNote(action.text) };
+  }
+  return executor.execute(action);
+});
+ipcMain.handle('sonara:stop', () => { executor.stop(); return { status: 'stopped' }; });
+ipcMain.handle('sonara:hide', () => { win.hide(); return { status: 'hidden' }; });

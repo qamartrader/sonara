@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+  background: transparent; color: #f4f6f8;
+}
+.bar {
+  margin: 10px; padding: 16px 18px; border-radius: 18px;
+  background: rgba(18, 24, 33, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  -webkit-app-region: drag;
+}
+.row { display: flex; gap: 10px; align-items: center; }
+.logo { font-size: 26px; }
+input {
+  flex: 1; padding: 13px 16px; font-size: 18px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07); color: inherit; outline: none;
+  -webkit-app-region: no-drag;
+}
+input:focus { border-color: #2fbf71; }
+button {
+  padding: 11px 16px; border-radius: 12px; border: 0; cursor: pointer;
+  background: #2fbf71; color: #06281a; font-weight: 700;
+  -webkit-app-region: no-drag;
+}
+button#stop { background: #e05252; color: #fff; }
+button.listening { background: #ffb020; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips button {
+  background: rgba(255, 255, 255, 0.1); color: #dfe7ee;
+  font-weight: 500; padding: 7px 12px; font-size: 13px;
+}
+#status { margin: 12px 2px 0; font-size: 13px; color: #9fb0c0; min-height: 18px; }

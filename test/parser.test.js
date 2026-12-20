@@ -1,0 +1,109 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { parseCommand } = require('../src/parser/parser');
+
+test('Roman Urdu: open app', () => {
+  assert.deepEqual(
+    (({ type, app }) => ({ type, app }))(parseCommand('Chrome kholo')),
+    { type: 'open_app', app: 'chrome' },
+  );
+  assert.equal(parseCommand('notepad chalao').app, 'notepad');
+  assert.equal(parseCommand('calculator khol do').app, 'calculator');
+  assert.equal(parseCommand('whatsapp kholo').app, 'whatsapp');
+});
+
+test('Urdu script: open app + language detection', () => {
+  const a = parseCommand('کروم کھولو');
+  assert.equal(a.type, 'open_app');
+  assert.equal(a.app, 'chrome');
+  assert.equal(a.language, 'urdu');
+});
+
+test('English: open app', () => {
+  assert.equal(parseCommand('open chrome').app, 'chrome');
+  assert.equal(parseCommand('launch spotify').app, 'spotify');
+});
+
+test('new tab with site', () => {
+  const a = parseCommand('naye tab mein youtube kholo');
+  assert.equal(a.type, 'new_tab');
+  assert.equal(a.app, 'youtube');
+  assert.equal(parseCommand('new tab').type, 'new_tab');
+  assert.equal(parseCommand('نیا ٹیب کھولو').type, 'new_tab');
+});
+
+test('scroll directions and amounts', () => {
+  assert.deepEqual(
+    (({ type, direction, amount }) => ({ type, direction, amount }))(
+      parseCommand('neeche scroll karo')),
+    { type: 'scroll', direction: 'down', amount: 'step' },
+  );
+  assert.equal(parseCommand('aadha page upar scroll karo').direction, 'up');
+  assert.equal(parseCommand('aadha page upar scroll karo').amount, 'half');
+  assert.equal(parseCommand('thalle scroll karo').direction, 'down'); // Punjabi
+  assert.equal(parseCommand('نیچے سکرول کرو').type, 'scroll');
+});
+
+test('screenshot in three languages', () => {
+  assert.equal(parseCommand('screenshot lo').type, 'screenshot');
+  assert.equal(parseCommand('tasveer kheench lo').type, 'screenshot');
+  assert.equal(parseCommand('اسکرین شاٹ لو').type, 'screenshot');
+});
+
+test('type text keeps original casing', () => {
+  const a = parseCommand('likho Assalam o Alaikum doston');
+  assert.equal(a.type, 'type_text');
+  assert.equal(a.text, 'Assalam o Alaikum doston');
+  assert.equal(parseCommand('type karo meeting at ten').text, 'meeting at ten');
+});
+
+test('window arrange: left, right, side by side', () => {
+  assert.equal(parseCommand('window left kar do').position, 'left');
+  assert.equal(parseCommand('window daayein taraf laga do').position, 'right');
+  const s = parseCommand('chrome aur notepad side by side laga do');
+  assert.equal(s.type, 'window_arrange');
+  assert.equal(s.position, 'side_by_side');
+  assert.deepEqual(s.apps.sort(), ['chrome', 'notepad']);
+});
+
+test('volume up/down/mute', () => {
+  assert.equal(parseCommand('awaz barhao').direction, 'up');
+  assert.equal(parseCommand('volume kam karo').direction, 'down');
+  assert.equal(parseCommand('mute kar do').direction, 'mute');
+  assert.equal(parseCommand('آواز بڑھاؤ').direction, 'up');
+});
+
+test('search keeps the query', () => {
+  assert.equal(parseCommand('search karo lahore ka mausam').query, 'lahore ka mausam');
+  assert.equal(parseCommand('google karo best chai recipe').query, 'best chai recipe');
+});
+
+test('note with text', () => {
+  const a = parseCommand('note banao kal das baje meeting hai');
+  assert.equal(a.type, 'note');
+  assert.equal(a.text, 'kal das baje meeting hai');
+});
+
+test('close app', () => {
+  const a = parseCommand('chrome band karo');
+  assert.equal(a.type, 'close_app');
+  assert.equal(a.app, 'chrome');
+  assert.equal(parseCommand('window band kar do').type, 'close_app');
+});
+
+test('risky actions always need approval', () => {
+  for (const cmd of ['message bhej do', 'ye file delete karo', 'order kar do',
+                     'payment karo', 'پیغام بھیج دو']) {
+    const a = parseCommand(cmd);
+    assert.equal(a.type, 'risky', cmd);
+    assert.equal(a.requiresApproval, true, cmd);
+  }
+});
+
+test('unknown and empty input never crash', () => {
+  assert.equal(parseCommand('').type, 'unknown');
+  assert.equal(parseCommand('   ').type, 'unknown');
+  assert.equal(parseCommand('aaj mausam kaisa hai').type, 'unknown');
+  assert.equal(parseCommand(null).type, 'unknown');
+});

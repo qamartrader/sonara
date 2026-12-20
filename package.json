@@ -1,0 +1,48 @@
+{
+  "author": "qamartrader",
+  "build": {
+    "appId": "com.qamartrader.sonara",
+    "files": [
+      "src/**",
+      "package.json",
+      "README.md",
+      "LICENSE"
+    ],
+    "productName": "Sonara AI Assistant",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "description": "Sonara AI Assistant \u2014 say it, Sonara does it. Control your Windows PC by voice in Roman Urdu, Urdu, Punjabi and English.",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "voice-assistant",
+    "voice-control",
+    "roman-urdu",
+    "urdu",
+    "punjabi",
+    "windows",
+    "electron",
+    "accessibility",
+    "desktop-automation",
+    "hands-free"
+  ],
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "name": "sonara",
+  "scripts": {
+    "pack:win": "electron-builder --win",
+    "start": "electron .",
+    "test": "node --test test/*.test.js"
+  },
+  "version": "0.1.0"
+}

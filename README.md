@@ -1,2 +1,159 @@
-# sonara
-Say it. Sonara does it — control your Windows PC by voice in Roman Urdu, Urdu, Punjabi and English.
+<div align="center">
+
+# 🎙️ Sonara AI Assistant
+
+**Bolo, ho jayega.**
+
+Control your Windows PC by voice or text — in **Roman Urdu, Urdu, Punjabi and English**.
+
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square)
+![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)
+![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+![Status](https://img.shields.io/badge/status-v0.1.0%20prototype-orange?style=flat-square)
+
+</div>
+
+> **“Chrome kholo.” → “Neeche scroll karo.” → “Screenshot lo.”**
+> No API key, no account, no cloud — local commands just work.
+
+Sonara is a small floating command bar for Windows. Press
+**Ctrl + Space**, say or type a command the way you actually talk, and it
+does the desktop action: opens apps, arranges windows, scrolls, types,
+takes screenshots and saves notes. Press **Esc** any time to stop
+everything instantly.
+
+It was built for people who think in Urdu and Punjabi, not in menu
+English — so `awaz barhao`, `thalle scroll karo` and `کروم کھولو` are
+first-class commands, not translations.
+
+---
+
+## ✨ What you can do in v0.1.0
+
+- **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
+- **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
+- **Scroll** — “Neeche scroll karo”, “Aadha page upar”, “Thalle jao” (Punjabi)
+- **Screenshot** — “Screenshot lo” → PNG saved in `Pictures/Sonara`
+- **Likho** — “Likho Assalam o Alaikum doston” types into the focused window
+- **Windows sajao** — “Window left kar do”, “Chrome aur Notepad side by side laga do”
+- **Awaz control** — “Awaz barhao”, “Volume kam karo”, “Mute kar do”
+- **Note banao** — “Note banao kal das baje meeting hai” → saved in `Documents/Sonara/notes.txt`
+- **Band karo** — “Chrome band karo”, “Window band kar do”
+
+Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
+
+## 🗣️ Command examples
+
+| Roman Urdu / Punjabi | English | Kya hoga |
+| --- | --- | --- |
+| `Chrome kholo` | Open Chrome | Chrome launch |
+| `Naya tab kholo` | New tab | New browser tab |
+| `Neeche scroll karo` | Scroll down | Page down |
+| `Aadha page upar scroll karo` | Scroll up half a page | Half-page up |
+| `Screenshot lo` | Take a screenshot | PNG in `Pictures/Sonara` |
+| `Likho meeting kal das baje` | Type “meeting kal das baje” | Types into focused app |
+| `Window left kar do` | Snap window left | Win + ← |
+| `Chrome aur Notepad side by side laga do` | Put Chrome and Notepad side by side | Two windows arranged |
+| `Awaz barhao` / `Volume kam karo` | Volume up / down | System volume |
+| `Mute kar do` | Mute | Toggle mute |
+| `Search karo best chai recipe` | Search best chai recipe | Google search |
+| `Note banao doodh lena hai` | Note: buy milk | Note saved locally |
+| `Chrome band karo` | Close Chrome | Graceful close |
+| `کروم کھولو` | Open Chrome (Urdu script) | Chrome launch |
+| `Thalle scroll karo` | Scroll down (Punjabi) | Page down |
+
+## 🚀 Setup
+
+You need **Windows 10/11** and **Node.js 20+** to run from source today
+(a one-click installer is on the roadmap — see below).
+
+```powershell
+git clone https://github.com/qamartrader/sonara.git
+cd sonara
+npm install
+npm start
+```
+
+Then press **Ctrl + Space** anywhere, type or speak a command, and hit
+Enter. **Esc** stops the current action immediately.
+
+Run the test suite (parser + executor safety, no Electron needed):
+
+```powershell
+npm test
+```
+
+## 🔑 API keys
+
+| Option | Access | Notes |
+| --- | --- | --- |
+| **Local commands** | `Free · No key` | Everything in v0.1.0. Works offline. |
+| Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
+| OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
+
+Local commands never leave your computer. If you later connect a model,
+your key stays on your machine and is only used to talk to the provider
+you chose. Check provider pricing before enabling live AI voice.
+
+## 🔒 Privacy & safety
+
+- **Offline by default.** Parsing and actions run locally with built-in
+  Windows tools (PowerShell / SendKeys). Nothing is uploaded.
+- **No analytics, no tracking, no account.**
+- **Approvals mode is built in, not bolted on.** Send, delete, purchase,
+  payment and shutdown commands are flagged *risky*: Sonara asks
+  first — and even after “haan”, the final click is always yours. It
+  never sends, buys or deletes on its own.
+- **Esc stops everything.** The running action is killed and the queue
+  is blocked until you reopen the bar.
+- **Allow-list execution.** Spoken text is escaped and only known apps
+  can be launched; a command can never turn into an arbitrary shell
+  string. See [SECURITY.md](SECURITY.md).
+
+## 🗺️ Roadmap
+
+- [ ] v0.2 — side-by-side per-app focus, click targeting (“Review button par click karo”)
+- [ ] v0.2 — wake phrase “Hey Sonara” with local speech recognition
+- [ ] v0.3 — optional Gemini / OpenRouter brain for free-form requests
+- [ ] v0.3 — signed Windows installer + portable ZIP releases
+- [ ] Later — macOS support, Saraiki commands, custom command shortcuts
+
+## 🛠️ Build from source
+
+```powershell
+npm install
+npm test                 # 21 parser + executor tests
+npm start                # run in development
+npm run pack:win         # build Windows installer into dist/
+```
+
+Project layout:
+
+```
+src/parser/     pure-JS command parser (Roman Urdu / Urdu / Punjabi / English)
+src/executor/   Windows actions via PowerShell, approvals + Esc stop
+src/main/       Electron main process, Ctrl+Space bar, approval dialog
+src/renderer/   floating command bar UI
+test/           node:test suites
+docs/           command reference
+```
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome — especially new command phrasings
+in Roman Urdu, Punjabi and Saraiki. Add a parser rule **and** a test for
+it, and `npm test` must stay green.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). Free to use, copy and build on.
+
+---
+
+<div align="center">
+
+**Bolo, ho jayega.** 🎙️
+
+</div>

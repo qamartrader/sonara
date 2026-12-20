@@ -1,0 +1,68 @@
+# Sonara — Command Reference
+
+Har command Roman Urdu, Urdu script, Punjabi (Roman) ya English mein chalti hai.
+**Ctrl + Space** = bar kholo/band karo · **Esc** = sab roko.
+
+## Apps kholo / band karo
+
+| Bolo | Action |
+| --- | --- |
+| `Chrome kholo` · `Chrome chalao` · `کروم کھولو` · `Open Chrome` | App launch |
+| `Notepad khol do` · `Calculator kholo` · `WhatsApp kholo` | App launch |
+| `YouTube kholo` | YouTube browser mein |
+| `Chrome band karo` · `Window band kar do` · `بند کرو` | Graceful close |
+
+Supported apps: Chrome, Edge, Firefox, Notepad, Calculator, File Explorer,
+WhatsApp, YouTube, VS Code, Paint, Settings, Word, Excel, PowerPoint,
+Spotify, Terminal, Camera, Photos.
+
+## Browser
+
+| Bolo | Action |
+| --- | --- |
+| `Naya tab kholo` · `New tab` · `نیا ٹیب کھولو` | New tab |
+| `Naya tab mein YouTube kholo` | YouTube in a new tab |
+| `Search karo Lahore ka mausam` · `Google karo best chai recipe` | Google search |
+| `Neeche scroll karo` · `Thalle scroll karo` · `نیچے سکرول کرو` | Scroll down |
+| `Aadha page upar scroll karo` | Half-page up |
+| `Poora page neeche scroll karo` | Scroll far down |
+
+## Kaam ki cheezein
+
+| Bolo | Action |
+| --- | --- |
+| `Screenshot lo` · `Tasveer kheench lo` · `اسکرین شاٹ لو` | PNG → `Pictures/Sonara` |
+| `Likho Assalam o Alaikum` · `Type karo meeting at ten` | Focused window mein type |
+| `Note banao kal das baje meeting hai` | Note → `Documents/Sonara/notes.txt` |
+| `Enter dabao` | Enter key |
+| `Click karo` | Click (targeting v0.2 mein) |
+
+## Windows sajana
+
+| Bolo | Action |
+| --- | --- |
+| `Window left kar do` · `Window baayein taraf laga do` | Snap left (Win+←) |
+| `Window right kar do` · `Window daayein taraf laga do` | Snap right (Win+→) |
+| `Window bari kar do` / `full screen karo` | Maximize |
+| `Chrome aur Notepad side by side laga do` | Dono apps barabar (v0.2 focus polish) |
+
+## Awaz
+
+| Bolo | Action |
+| --- | --- |
+| `Awaz barhao` · `Volume up` · `آواز بڑھاؤ` | Volume up |
+| `Volume kam karo` · `Awaz halki karo` | Volume down |
+| `Mute kar do` | Mute toggle |
+
+## ⚠️ Risky commands — hamesha ijazat pehle
+
+Ye commands **kabhi khud nahi chalte**. Sonara pehle poochhta hai,
+aur “haan” ke baad bhi aakhri click tumhe khud karna hota hai:
+
+- `Message bhej do` · `پیغام بھیج دو` (send)
+- `Ye file delete karo` (delete)
+- `Order kar do` · `Khareed lo` (purchase)
+- `Payment karo` (pay)
+- `Computer band karo` · `Restart karo` (shutdown/restart)
+
+**Esc** dabate hi chal raha kaam ruk jata hai aur baaki queue block ho jati hai.
