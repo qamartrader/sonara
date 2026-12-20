@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.0 — 2026-12-21
+
+Research-driven update: media, timer and brightness are the offline
+commands every leading voice-control assistant ships, so Sonara now has
+them in Roman Urdu, Urdu, Punjabi and English.
+
+- Media controls: “Gana chalao”, “Pause karo”, “Agla gana”, “Pichla gana”
+  (Windows media keys, works with Spotify / YouTube / any player)
+- Timers: “Das minute timer lagao” — spoken numbers and digits, 1–180 min;
+  the shell owns the countdown, the executor never blocks
+- Brightness: “Roshni barhao” / “Brightness kam karo” via laptop WMI
+- GitHub Actions CI running the test suite on Node 20 and 22
+- Tests: 21 → 26, all passing
+
 ## v0.1.0 — 2026-12-20
 
 First release of Sonara AI Assistant.
