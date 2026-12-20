@@ -41,7 +41,9 @@ test('scroll directions and amounts', () => {
   );
   assert.equal(parseCommand('aadha page upar scroll karo').direction, 'up');
   assert.equal(parseCommand('aadha page upar scroll karo').amount, 'half');
-  assert.equal(parseCommand('thalle scroll karo').direction, 'down'); // Punjabi
+  assert.equal(parseCommand('नीचे स्क्रॉल करो').direction, 'down'); // Hindi
+  assert.equal(parseCommand('क्रोम खोलो').app, 'chrome'); // Hindi
+  assert.equal(parseCommand('क्रोम खोलो').language, 'hindi');
   assert.equal(parseCommand('نیچے سکرول کرو').type, 'scroll');
 });
 

@@ -1,10 +1,15 @@
 # Changelog
 
+## v0.2.1 — 2026-12-21
+
+- Hindi language added: Devanagari commands like "क्रोम खोलो" and "नीचे स्क्रॉल करो"
+- Punjabi removed; supported languages are now Hindi, Roman Urdu, Urdu and English
+
 ## v0.2.0 — 2026-12-21
 
 Research-driven update: media, timer and brightness are the offline
 commands every leading voice-control assistant ships, so Sonara now has
-them in Roman Urdu, Urdu, Punjabi and English.
+them in Hindi, Roman Urdu, Urdu and English.
 
 - Media controls: “Gana chalao”, “Pause karo”, “Agla gana”, “Pichla gana”
   (Windows media keys, works with Spotify / YouTube / any player)
@@ -19,7 +24,7 @@ them in Roman Urdu, Urdu, Punjabi and English.
 First release of Sonara AI Assistant.
 
 - Floating command bar for Windows (Ctrl+Space to show, Esc to stop)
-- Local commands in Roman Urdu, Urdu, Punjabi and English — no API key needed
+- Local commands in Hindi, Roman Urdu, Urdu and English — no API key needed
 - Open apps, new tab, scroll, screenshot, type, arrange windows, volume, search, notes
 - Safety approvals: send / delete / purchase / payment / shutdown commands always ask first
 - 21 automated tests for the command parser and executor

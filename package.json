@@ -16,7 +16,7 @@
       ]
     }
   },
-  "description": "Sonara AI Assistant \u2014 say it, Sonara does it. Control your Windows PC by voice in Roman Urdu, Urdu, Punjabi and English.",
+  "description": "Sonara AI Assistant — say it, Sonara does it. Control your Windows PC by voice in Hindi, Roman Urdu, Urdu and English.",
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0"
@@ -27,9 +27,9 @@
   "keywords": [
     "voice-assistant",
     "voice-control",
+    "hindi",
     "roman-urdu",
     "urdu",
-    "punjabi",
     "windows",
     "electron",
     "accessibility",
@@ -44,5 +44,5 @@
     "start": "electron .",
     "test": "node --test test/*.test.js"
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

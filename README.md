@@ -4,7 +4,7 @@
 
 **Bolo, ho jayega.**
 
-Control your Windows PC by voice or text — in **Roman Urdu, Urdu, Punjabi and English**.
+Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and English**.
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)
@@ -25,8 +25,8 @@ does the desktop action: opens apps, arranges windows, scrolls, types,
 takes screenshots and saves notes. Press **Esc** any time to stop
 everything instantly.
 
-It was built for people who think in Urdu and Punjabi, not in menu
-English — so `awaz barhao`, `thalle scroll karo` and `کروم کھولو` are
+It was built for people who think in Hindi and Urdu, not in menu
+English — so `awaz barhao`, `नीचे स्क्रॉल करो` and `کروم کھولو` are
 first-class commands, not translations.
 
 ---
@@ -35,7 +35,7 @@ first-class commands, not translations.
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
-- **Scroll** — “Neeche scroll karo”, “Aadha page upar”, “Thalle jao” (Punjabi)
+- **Scroll** — “Neeche scroll karo”, “Aadha page upar”, “नीचे स्क्रॉल करो” (Hindi)
 - **Screenshot** — “Screenshot lo” → PNG saved in `Pictures/Sonara`
 - **Likho** — “Likho Assalam o Alaikum doston” types into the focused window
 - **Windows sajao** — “Window left kar do”, “Chrome aur Notepad side by side laga do”
@@ -50,7 +50,7 @@ Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 
 ## 🗣️ Command examples
 
-| Roman Urdu / Punjabi | English | Kya hoga |
+| Hindi / Roman Urdu | English | Kya hoga |
 | --- | --- | --- |
 | `Chrome kholo` | Open Chrome | Chrome launch |
 | `Naya tab kholo` | New tab | New browser tab |
@@ -69,7 +69,7 @@ Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 | `Das minute timer lagao` | 10-minute timer | Timer set |
 | `Roshni barhao` | Brightness up | Laptop screen +10% |
 | `کروم کھولو` | Open Chrome (Urdu script) | Chrome launch |
-| `Thalle scroll karo` | Scroll down (Punjabi) | Page down |
+| `नीचे स्क्रॉल करो` | Scroll down (Hindi) | Page down |
 
 ## 🚀 Setup
 
@@ -125,7 +125,7 @@ you chose. Check provider pricing before enabling live AI voice.
 - [ ] v0.2 — wake phrase “Hey Sonara” with local speech recognition
 - [ ] v0.3 — optional Gemini / OpenRouter brain for free-form requests
 - [ ] v0.3 — signed Windows installer + portable ZIP releases
-- [ ] Later — macOS support, Saraiki commands, custom command shortcuts
+- [ ] Later — macOS support, custom command shortcuts
 
 ## 🛠️ Build from source
 
@@ -139,7 +139,7 @@ npm run pack:win         # build Windows installer into dist/
 Project layout:
 
 ```
-src/parser/     pure-JS command parser (Roman Urdu / Urdu / Punjabi / English)
+src/parser/     pure-JS command parser (Hindi / Roman Urdu / Urdu / English)
 src/executor/   Windows actions via PowerShell, approvals + Esc stop
 src/main/       Electron main process, Ctrl+Space bar, approval dialog
 src/renderer/   floating command bar UI
@@ -150,7 +150,7 @@ docs/           command reference
 ## 🤝 Contributing
 
 Issues and pull requests are welcome — especially new command phrasings
-in Roman Urdu, Punjabi and Saraiki. Add a parser rule **and** a test for
+in Hindi, Roman Urdu and Urdu. Add a parser rule **and** a test for
 it, and `npm test` must stay green.
 
 ## 📄 License

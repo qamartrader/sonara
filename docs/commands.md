@@ -1,6 +1,6 @@
 # Sonara — Command Reference
 
-Har command Roman Urdu, Urdu script, Punjabi (Roman) ya English mein chalti hai.
+Har command Hindi, Roman Urdu, Urdu script ya English mein chalti hai.
 **Ctrl + Space** = bar kholo/band karo · **Esc** = sab roko.
 
 ## Apps kholo / band karo
@@ -23,7 +23,7 @@ Spotify, Terminal, Camera, Photos.
 | `Naya tab kholo` · `New tab` · `نیا ٹیب کھولو` | New tab |
 | `Naya tab mein YouTube kholo` | YouTube in a new tab |
 | `Search karo Lahore ka mausam` · `Google karo best chai recipe` | Google search |
-| `Neeche scroll karo` · `Thalle scroll karo` · `نیچے سکرول کرو` | Scroll down |
+| `Neeche scroll karo` · `नीचे स्क्रॉल करो` · `نیچے سکرول کرو` | Scroll down |
 | `Aadha page upar scroll karo` | Half-page up |
 | `Poora page neeche scroll karo` | Scroll far down |
 

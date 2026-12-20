@@ -2,8 +2,8 @@
 /**
  * Sonara — local command parser (pure JS, zero dependencies).
  *
- * Understands everyday commands in Roman Urdu, Urdu script, Punjabi
- * (Roman) and English, and turns them into structured actions:
+ * Understands everyday commands in Hindi, Roman Urdu, Urdu script
+ * and English, and turns them into structured actions:
  *
  *   parseCommand('Chrome kholo')
  *   // => { type: 'open_app', app: 'chrome', raw: 'Chrome kholo', language: 'roman-urdu' }
@@ -12,16 +12,16 @@
  * an action runs, and anything risky is flagged `requiresApproval`.
  */
 
-// Canonical app id -> spoken aliases (Roman Urdu / Punjabi / English / Urdu).
+// Canonical app id -> spoken aliases (Hindi / Roman Urdu / English / Urdu).
 const APP_ALIASES = {
-  chrome: ['chrome', 'google chrome', 'کروم'],
+  chrome: ['chrome', 'google chrome', 'کروم', 'क्रोम'],
   edge: ['edge', 'microsoft edge'],
   firefox: ['firefox', 'فائر فاکس'],
-  notepad: ['notepad', 'note pad', 'نوٹ پیڈ'],
-  calculator: ['calculator', 'calc', 'کیلکولیٹر', 'hisaab wali machine'],
+  notepad: ['notepad', 'note pad', 'نوٹ پیڈ', 'नोटपैड'],
+  calculator: ['calculator', 'calc', 'کیلکولیٹر', 'hisaab wali machine', 'कैलकुलेटर'],
   explorer: ['explorer', 'file explorer', 'files', 'my computer', 'فائل ایکسپلورر'],
-  whatsapp: ['whatsapp', 'whats app', 'واٹس ایپ'],
-  youtube: ['youtube', 'you tube', 'یوٹیوب'],
+  whatsapp: ['whatsapp', 'whats app', 'واٹس ایپ', 'व्हाट्सएप'],
+  youtube: ['youtube', 'you tube', 'یوٹیوب', 'यूट्यूब'],
   vscode: ['vs code', 'vscode', 'visual studio code', 'code editor'],
   paint: ['paint', 'ms paint', 'پینٹ'],
   settings: ['settings', 'setting', 'سیٹنگز'],
@@ -38,11 +38,11 @@ const APP_ALIASES = {
 const OPEN_VERBS = [
   'kholo', 'khol do', 'khol de', 'khol', 'chalao', 'chala do', 'start karo',
   'open karo', 'open kar do', 'open', 'launch karo', 'launch', 'lao', 'le aao',
-  'کھولو', 'کھول دو', 'چلاؤ', 'شروع کرو',
+  'کھولو', 'کھول دو', 'چلاؤ', 'شروع کرو', 'खोलो', 'खोल दो', 'चलाओ', 'शुरू करो',
 ];
 const CLOSE_VERBS = [
   'band karo', 'band kar do', 'band kar de', 'band kar', 'close karo',
-  'close kar do', 'close', 'بند کرو', 'بند کر دو',
+  'close kar do', 'close', 'بند کرو', 'بند کر دو', 'बंद करो', 'बंद कर दो',
 ];
 
 // Actions that must never run without the user saying yes first.
@@ -62,7 +62,7 @@ function normalize(input) {
     .trim();
 }
 
-// Spoken numbers (Roman Urdu / Punjabi / English) for timers.
+// Spoken numbers (Hindi / Roman Urdu / English) for timers.
 const NUMBER_WORDS = {
   ek: 1, ik: 1, one: 1, do: 2, two: 2, teen: 3, three: 3, chaar: 4, char: 4,
   four: 4, paanch: 5, panch: 5, five: 5, chhe: 6, chay: 6, six: 6,
@@ -72,6 +72,7 @@ const NUMBER_WORDS = {
 };
 
 function detectLanguage(text) {
+  if (/[\u0900-\u097F]/.test(text)) return 'hindi';
   if (/[\u0600-\u06FF]/.test(text)) return 'urdu';
   if (/\b(kholo|karo|kar do|neeche|upar|awaz|likho|banao|band|lo)\b/.test(text)) {
     return 'roman-urdu';
@@ -115,12 +116,12 @@ function parseCommand(input) {
 
   // 2) Screenshot: "screenshot lo", "tasveer kheench lo", "اسکرین شاٹ لو"
   if (/\b(screenshot|screen shot|tasveer kheench|tasveer lo)\b/.test(text) ||
-      text.includes('اسکرین شاٹ')) {
+      text.includes('اسکرین شاٹ') || text.includes('स्क्रीनशॉट')) {
     return { ...base, type: 'screenshot' };
   }
 
   // 3) Side by side: "Chrome aur Notepad side by side laga do"
-  if (/\b(side by side|saath saath|naal naal|barabar laga)\b/.test(text) ||
+  if (/\b(side by side|saath saath|barabar laga)\b/.test(text) ||
       text.includes('ساتھ ساتھ')) {
     const apps = [];
     for (const [app, aliases] of Object.entries(APP_ALIASES)) {
@@ -133,19 +134,19 @@ function parseCommand(input) {
   if (/\b(window|khidki)\b/.test(text) || /\b(left|right|daayein|baayein|dayen|bayen)\b.*\b(kar do|karo|laga do)\b/.test(text) ||
       text.includes('بائیں طرف') || text.includes('دائیں طرف')) {
     let position = null;
-    if (/\b(left|baayein|bayen|khabe)\b/.test(text) || text.includes('بائیں')) position = 'left';
-    if (/\b(right|daayein|dayen|sajje)\b/.test(text) || text.includes('دائیں')) position = 'right';
+    if (/\b(left|baayein|bayen)\b/.test(text) || text.includes('بائیں')) position = 'left';
+    if (/\b(right|daayein|dayen)\b/.test(text) || text.includes('دائیں')) position = 'right';
     if (/\b(maximize|bari kar|full screen|poori screen)\b/.test(text)) position = 'maximize';
     if (/\b(minimize|chhoti kar)\b/.test(text)) position = 'minimize';
     if (position) return { ...base, type: 'window_arrange', position, apps: [] };
   }
 
   // 5) New tab: "naya tab kholo", "new tab mein youtube", "نیا ٹیب"
-  if (/\b(naya tab|naye tab|new tab|nayi tab|ik hor tab)\b/.test(text) ||
+  if (/\b(naya tab|naye tab|new tab|nayi tab)\b/.test(text) ||
       text.includes('نیا ٹیب')) {
     const app = findApp(text);
     const query = stripWords(text, [
-      'naya tab', 'naye tab', 'new tab', 'nayi tab', 'ik hor tab', 'mein', 'me', 'kholo',
+      'naya tab', 'naye tab', 'new tab', 'nayi tab', 'mein', 'me', 'kholo',
       'khol do', 'open karo', 'open', 'karo', 'نیا ٹیب', 'کھولو', 'میں',
       ...(app ? APP_ALIASES[app] : []),
     ]);
@@ -190,24 +191,24 @@ function parseCommand(input) {
   }
 
   // 6) Volume: "awaz barhao", "volume kam karo", "mute kar do", "آواز بڑھاؤ"
-  if (/\b(volume|awaz|awaaz|sound)\b/.test(text) || text.includes('آواز') ||
+  if (/\b(volume|awaz|awaaz|sound)\b/.test(text) || text.includes('آواز') || text.includes('आवाज़') || text.includes('आवाज') ||
       /\b(mute|unmute)\b/.test(text)) {
     if (/\b(mute|band kar do|chup)\b/.test(text) && !/\bunmute\b/.test(text)) {
       return { ...base, type: 'volume', direction: 'mute' };
     }
-    if (/\b(barhao|barha do|zyada|up|tez|vadda|وڈا)\b/.test(text) || text.includes('بڑھاؤ')) {
+    if (/\b(barhao|barha do|zyada|up|tez)\b/.test(text) || text.includes('بڑھاؤ') || text.includes('बढ़ाओ')) {
       return { ...base, type: 'volume', direction: 'up' };
     }
-    if (/\b(kam karo|kam kar do|ghat|down|halki|نیچے)\b/.test(text) || text.includes('کم کرو')) {
+    if (/\b(kam karo|kam kar do|ghat|down|halki|نیچے)\b/.test(text) || text.includes('کم کرو') || text.includes('कम करो')) {
       return { ...base, type: 'volume', direction: 'down' };
     }
     if (/\bunmute\b/.test(text)) return { ...base, type: 'volume', direction: 'unmute' };
   }
 
-  // 7) Scroll: "neeche scroll karo", "aadha page upar", "thalle jao", "نیچے سکرول"
-  if (/\b(scroll|neeche jao|upar jao|thalle|utte)\b/.test(text) ||
-      text.includes('سکرول')) {
-    const up = /\b(upar|up|utte|اوپر)\b/.test(text) || text.includes('اوپر');
+  // 7) Scroll: "neeche scroll karo", "aadha page upar", "نیچے سکرول", "नीचे स्क्रॉल करो"
+  if (/\b(scroll|neeche jao|upar jao)\b/.test(text) ||
+      text.includes('سکرول') || text.includes('स्क्रॉल')) {
+    const up = /\b(upar|up)\b/.test(text) || text.includes('اوپر') || text.includes('ऊपर');
     const amount = /\b(aadha|half|adha)\b/.test(text) ? 'half'
       : /\b(poora|full|akhir|end)\b/.test(text) ? 'full' : 'step';
     return { ...base, type: 'scroll', direction: up ? 'up' : 'down', amount };
