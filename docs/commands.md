@@ -54,6 +54,16 @@ Spotify, Terminal, Camera, Photos.
 | `Volume kam karo` · `Awaz halki karo` | Volume down |
 | `Mute kar do` | Mute toggle |
 
+## Gana, timer, roshni (v0.2)
+
+| Bolo | Action |
+| --- | --- |
+| `Gana chalao` · `Pause karo` · `گانا چلاؤ` | Play / pause |
+| `Agla gana` · `Next song` | Next track |
+| `Pichla gana` · `Previous song` | Previous track |
+| `Das minute timer lagao` · `5 minute ka timer lagao` | Timer (1–180 minute, digits ya bole hue number) |
+| `Roshni barhao` · `Brightness kam karo` | Laptop screen brightness ±10% |
+
 ## ⚠️ Risky commands — hamesha ijazat pehle
 
 Ye commands **kabhi khud nahi chalte**. Sonara pehle poochhta hai,
