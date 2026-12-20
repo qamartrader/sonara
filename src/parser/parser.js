@@ -62,6 +62,15 @@ function normalize(input) {
     .trim();
 }
 
+// Spoken numbers (Roman Urdu / Punjabi / English) for timers.
+const NUMBER_WORDS = {
+  ek: 1, ik: 1, one: 1, do: 2, two: 2, teen: 3, three: 3, chaar: 4, char: 4,
+  four: 4, paanch: 5, panch: 5, five: 5, chhe: 6, chay: 6, six: 6,
+  saat: 7, seven: 7, aath: 8, eight: 8, nau: 9, nine: 9, das: 10, ten: 10,
+  pandrah: 15, fifteen: 15, bees: 20, twenty: 20, tees: 30, thirty: 30,
+  chaalees: 40, forty: 40, pachaas: 50, fifty: 50, saath: 60, sixty: 60,
+};
+
 function detectLanguage(text) {
   if (/[\u0600-\u06FF]/.test(text)) return 'urdu';
   if (/\b(kholo|karo|kar do|neeche|upar|awaz|likho|banao|band|lo)\b/.test(text)) {
@@ -141,6 +150,43 @@ function parseCommand(input) {
       ...(app ? APP_ALIASES[app] : []),
     ]);
     return { ...base, type: 'new_tab', app, query: query || null };
+  }
+
+  // 5b) Timer: "5 minute ka timer lagao", "das minute timer", "timer 10 minutes"
+  if (/\b(timer|alarm)\b/.test(text) || text.includes('ٹائمر')) {
+    const digit = text.match(/(\d{1,3})\s*(?:minute|minutes|min|mint)/);
+    const word = Object.entries(NUMBER_WORDS)
+      .find(([w]) => new RegExp(`\\b${w}\\s+(?:minute|minutes|min|mint)\\b`).test(text));
+    const minutes = digit ? Number(digit[1]) : word ? word[1] : null;
+    if (minutes && minutes >= 1 && minutes <= 180) {
+      return { ...base, type: 'timer', minutes };
+    }
+    return { ...base, type: 'timer', minutes: null, reason: 'minutes_missing' };
+  }
+
+  // 5c) Media: "gana chalao", "pause karo", "agla gana", "next song"
+  if (/\b(agla gana|agla song|next song|next track|agla chalao)\b/.test(text) ||
+      text.includes('اگلا گانا')) {
+    return { ...base, type: 'media', action: 'next' };
+  }
+  if (/\b(pichla gana|pichla song|previous song|previous track|peeche wala gana)\b/.test(text)) {
+    return { ...base, type: 'media', action: 'previous' };
+  }
+  if (/\b(pause karo|pause kar do|gana roko|music roko|pause)\b/.test(text) ||
+      text.includes('روکو')) {
+    return { ...base, type: 'media', action: 'play_pause' };
+  }
+  if (/\b(gana chalao|music chalao|play karo|play kar do|gana bajao)\b/.test(text) ||
+      text.includes('گانا چلاؤ')) {
+    return { ...base, type: 'media', action: 'play_pause' };
+  }
+
+  // 5d) Brightness: "roshni barhao", "brightness kam karo"
+  if (/\b(brightness|roshni|screen light)\b/.test(text) || text.includes('روشنی')) {
+    if (/\b(kam|ghat|down|halki)\b/.test(text) || text.includes('کم')) {
+      return { ...base, type: 'brightness', direction: 'down' };
+    }
+    return { ...base, type: 'brightness', direction: 'up' };
   }
 
   // 6) Volume: "awaz barhao", "volume kam karo", "mute kar do", "آواز بڑھاؤ"
