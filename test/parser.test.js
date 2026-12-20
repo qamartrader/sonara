@@ -107,3 +107,25 @@ test('unknown and empty input never crash', () => {
   assert.equal(parseCommand('aaj mausam kaisa hai').type, 'unknown');
   assert.equal(parseCommand(null).type, 'unknown');
 });
+
+test('media controls in Roman Urdu and English', () => {
+  assert.deepEqual(
+    (({ type, action }) => ({ type, action }))(parseCommand('gana chalao')),
+    { type: 'media', action: 'play_pause' });
+  assert.equal(parseCommand('pause karo').action, 'play_pause');
+  assert.equal(parseCommand('agla gana chalao').action, 'next');
+  assert.equal(parseCommand('next song').action, 'next');
+  assert.equal(parseCommand('pichla gana').action, 'previous');
+});
+
+test('timer with digits and spoken numbers', () => {
+  assert.equal(parseCommand('5 minute ka timer lagao').minutes, 5);
+  assert.equal(parseCommand('das minute timer lagao').minutes, 10);
+  assert.equal(parseCommand('timer lagao').minutes, null);
+  assert.equal(parseCommand('999 minute timer').minutes, null);
+});
+
+test('brightness up and down', () => {
+  assert.equal(parseCommand('roshni barhao').direction, 'up');
+  assert.equal(parseCommand('brightness kam karo').direction, 'down');
+});

@@ -47,3 +47,19 @@ test('screenshot command saves a PNG under Pictures/Sonara', () => {
   assert.ok(cmd.includes('Pics'));
   assert.match(cmd, /\.png/);
 });
+
+test('media and brightness build allow-listed commands', async () => {
+  const ex = new Executor({ dryRun: true });
+  const media = await ex.execute(parseCommand('agla gana'));
+  assert.equal(media.status, 'dry_run');
+  assert.match(media.command, /keybd_event\(176/); // VK_MEDIA_NEXT_TRACK
+  const bright = await ex.execute(parseCommand('roshni barhao'));
+  assert.match(bright.command, /WmiSetBrightness/);
+});
+
+test('timer is handed to the shell, never blocks the executor', async () => {
+  const ex = new Executor({ dryRun: true });
+  const r = await ex.execute(parseCommand('das minute timer lagao'));
+  assert.equal(r.status, 'timer_set');
+  assert.equal(r.minutes, 10);
+});
