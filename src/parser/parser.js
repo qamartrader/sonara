@@ -137,6 +137,31 @@ function parseCommand(input) {
     return { ...base, type: 'lock_pc' };
   }
 
+  // 0d) Clipboard (v0.4.0): dictation tools live on copy/paste, so Sonara
+  // speaks it too. "copy karo <text>" puts text on the clipboard verbatim
+  // (safe even if the text itself mentions delete/send), bare "copy karo"
+  // copies the current selection, "paste karo" / "chipka do" pastes.
+  const clipSet = text.match(
+    /^(?:copy karo|copy kar do|clipboard mein likho|clipboard me likho|clipboard par likho|clipboard mein daalo|copy this|कॉपी करो|کلپ بورڈ میں لکھو)\s*:?\s+(.+)$/,
+  );
+  if (clipSet) {
+    const idx = raw.toLowerCase().indexOf(clipSet[1]);
+    return { ...base, type: 'clipboard_set',
+             text: idx >= 0 ? raw.slice(idx).trim() : clipSet[1] };
+  }
+  if (/^(?:paste karo|paste kar do|paste|chipka do|chipkao|पेस्ट करो|چسپاں کرو)$/.test(text)) {
+    return { ...base, type: 'clipboard_paste' };
+  }
+  if (/^(?:ye copy karo|copy karo|copy kar do|copy selection|selected copy karo|कॉपी करो|کاپی کرو)$/.test(text)) {
+    return { ...base, type: 'clipboard_copy' };
+  }
+  if (/^(?:sab select karo|select all|sab chun lo|सब चुनो|سارا منتخب کرو)$/.test(text)) {
+    return { ...base, type: 'select_all' };
+  }
+  if (/^(?:clipboard parho|clipboard mein kya hai|clipboard me kya hai|what'?s in (?:the )?clipboard|read (?:the )?clipboard|کلپ بورڈ پڑھو)$/.test(text)) {
+    return { ...base, type: 'clipboard_read' };
+  }
+
   // 1) Risky verbs first: they must be flagged even inside other phrasing.
   for (const { verb, re } of RISKY_PATTERNS) {
     if (re.test(text)) {

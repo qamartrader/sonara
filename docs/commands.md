@@ -75,6 +75,16 @@ Spotify, Terminal, Camera, Photos.
 | `PC lock karo` · `Lock the pc` | Windows lock screen |
 | ↑ / ↓ keys | Pichli commands history se (sirf is session mein) |
 
+## Clipboard (v0.4)
+
+| Bolo | Action |
+| --- | --- |
+| `Copy karo <text>` · `Clipboard mein likho <text>` · `कॉपी करो <text>` | Text clipboard par (bilkul waisa hi) |
+| `Copy karo` (baghair text) · `کاپی کرو` | Selected text copy (Ctrl+C) |
+| `Paste karo` · `Chipka do` · `पेस्ट करो` · `چسپاں کرو` | Paste (Ctrl+V) |
+| `Sab select karo` · `Select all` | Sab select (Ctrl+A) |
+| `Clipboard mein kya hai` | Clipboard ka text parho |
+
 ## ⚠️ Risky commands — hamesha ijazat pehle
 
 Ye commands **kabhi khud nahi chalte**. Sonara pehle poochhta hai,

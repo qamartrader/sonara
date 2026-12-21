@@ -73,3 +73,14 @@ test('reminder and wake are handled without a shell command', async () => {
   const r = await ex.execute({ type: 'reminder', minutes: 10, text: 'paani' });
   assert.equal(r.status, 'reminder_set'); assert.equal(r.minutes, 10);
 });
+
+test('clipboard builds allow-listed, escaped commands', async () => {
+  const ex = new Executor({ dryRun: true });
+  const set = await ex.execute(parseCommand("copy karo it's ready"));
+  assert.equal(set.status, 'dry_run');
+  assert.match(set.command, /Set-Clipboard -Value 'it''s ready'/);
+  assert.match(buildCommand({ type: 'clipboard_paste' }), /\^v/);
+  assert.match(buildCommand({ type: 'clipboard_copy' }), /\^c/);
+  assert.match(buildCommand({ type: 'select_all' }), /\^a/);
+  assert.equal(buildCommand({ type: 'clipboard_read' }), 'Get-Clipboard');
+});

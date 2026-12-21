@@ -167,6 +167,17 @@ function buildCommand(action, options = {}) {
         `Write-Output ${psQuote(file)}`,
       ].join(' ');
     }
+    case 'clipboard_set':
+      // Spoken text goes through psQuote, never raw into the shell.
+      return `Set-Clipboard -Value ${psQuote(action.text || '')}`;
+    case 'clipboard_paste':
+      return sendKeysScript('^v');
+    case 'clipboard_copy':
+      return sendKeysScript('^c');
+    case 'select_all':
+      return sendKeysScript('^a');
+    case 'clipboard_read':
+      return 'Get-Clipboard';
     case 'lock_pc':
       // Locking is safe and reversible (the user signs back in).
       return 'rundll32.exe user32.dll,LockWorkStation';

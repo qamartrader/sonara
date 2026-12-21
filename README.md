@@ -12,7 +12,7 @@ Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and En
 ![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen?style=flat-square)
 ![CI](https://github.com/qamartrader/sonara/actions/workflows/test.yml/badge.svg?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-v0.3.0-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-v0.4.0-orange?style=flat-square)
 
 </div>
 
@@ -31,7 +31,7 @@ first-class commands, not translations.
 
 ---
 
-## ✨ What you can do in v0.3.0
+## ✨ What you can do in v0.4.0
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
@@ -49,6 +49,7 @@ first-class commands, not translations.
 - **Yaad dehani** — “Das minute baad yaad dilao paani peena hai” → Windows notification at the due time; timers now notify too
 - **PC lock** — “PC lock karo” locks Windows instantly
 - **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
+- **Clipboard** — “Copy karo Assalamualaikum doston”, “Paste karo” / “Chipka do”, “Sab select karo”, “Clipboard mein kya hai”
 
 Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 
@@ -77,6 +78,9 @@ Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 | `Sonara, Chrome kholo` | Hey Sonara, open Chrome | Wake phrase + command |
 | `Das minute baad yaad dilao paani peena hai` | Remind me in 10 minutes… | Notification in 10 min |
 | `PC lock karo` | Lock the PC | Windows lock screen |
+| `Copy karo Assalamualaikum doston` | Copy this text | Text on clipboard |
+| `Paste karo` / `Chipka do` | Paste | Ctrl+V |
+| `Sab select karo` | Select all | Ctrl+A |
 
 ## 🚀 Setup
 
@@ -103,7 +107,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v0.3.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v0.4.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 

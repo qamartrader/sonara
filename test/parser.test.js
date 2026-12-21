@@ -154,3 +154,18 @@ test('lock pc in Roman Urdu and English, not shutdown', () => {
   assert.equal(parseCommand('lock the pc').type, 'lock_pc');
   assert.equal(parseCommand('computer band karo').type, 'risky');
 });
+
+test('clipboard commands in Roman Urdu, Hindi, Urdu and English', () => {
+  const a = parseCommand('copy karo Assalamualaikum doston');
+  assert.deepEqual([a.type, a.text], ['clipboard_set', 'Assalamualaikum doston']);
+  assert.equal(parseCommand('clipboard mein likho hello').type, 'clipboard_set');
+  assert.equal(parseCommand('copy karo').type, 'clipboard_copy');
+  assert.equal(parseCommand('paste karo').type, 'clipboard_paste');
+  assert.equal(parseCommand('chipka do').type, 'clipboard_paste');
+  assert.equal(parseCommand('sab select karo').type, 'select_all');
+  assert.equal(parseCommand('clipboard mein kya hai').type, 'clipboard_read');
+  // Copying text that mentions a risky verb is still just clipboard text.
+  assert.equal(parseCommand('copy karo ye file delete karo').type, 'clipboard_set');
+  // Wake phrase works with clipboard too.
+  assert.equal(parseCommand('Sonara, paste karo').type, 'clipboard_paste');
+});

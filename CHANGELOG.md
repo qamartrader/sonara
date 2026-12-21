@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.0 — 2026-12-22
+
+Research-driven update: today's leading voice tools (OpenWhispr, Dictum,
+Swift Speak) are built around dictation into the clipboard — speak, then
+paste anywhere. Sonara now speaks clipboard in all four languages.
+
+- "Copy karo <text>" / "Clipboard mein likho <text>" puts text on the
+  clipboard verbatim (escaped, never raw into the shell)
+- Bare "Copy karo" copies the selection; "Paste karo" / "Chipka do"
+  pastes; "Sab select karo" selects all; "Clipboard mein kya hai" reads it
+- Hindi (कॉपी करो / पेस्ट करो) and Urdu (کاپی کرو / چسپاں کرو) phrasings too
+- Tests: 31 → 33, all passing
+
 ## v0.3.0 — 2026-12-21
 
 Research-driven update: wake phrases, reminders and command history are
