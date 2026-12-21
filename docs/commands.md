@@ -64,6 +64,17 @@ Spotify, Terminal, Camera, Photos.
 | `Das minute timer lagao` · `5 minute ka timer lagao` | Timer (1–180 minute, digits ya bole hue number) |
 | `Roshni barhao` · `Brightness kam karo` | Laptop screen brightness ±10% |
 
+## Wake phrase, yaad dehani, lock (v0.3)
+
+| Bolo | Action |
+| --- | --- |
+| `Sonara, Chrome kholo` · `Hey Sonara, awaz barhao` | Wake phrase ke baad command |
+| `Sonara` | Bar jaag jata hai, command ka intezar |
+| `Das minute baad yaad dilao paani peena hai` | 10 minute baad notification |
+| `Remind me in 5 minutes to call ammi` | Reminder (English) |
+| `PC lock karo` · `Lock the pc` | Windows lock screen |
+| ↑ / ↓ keys | Pichli commands history se (sirf is session mein) |
+
 ## ⚠️ Risky commands — hamesha ijazat pehle
 
 Ye commands **kabhi khud nahi chalte**. Sonara pehle poochhta hai,

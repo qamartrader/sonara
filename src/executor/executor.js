@@ -167,6 +167,9 @@ function buildCommand(action, options = {}) {
         `Write-Output ${psQuote(file)}`,
       ].join(' ');
     }
+    case 'lock_pc':
+      // Locking is safe and reversible (the user signs back in).
+      return 'rundll32.exe user32.dll,LockWorkStation';
     default:
       return null;
   }
@@ -198,6 +201,12 @@ class Executor {
       return { status: 'approved_manual', action };
     }
     if (action.type === 'note') return { status: 'note_saved', action };
+    if (action.type === 'wake') return { status: 'awake', action };
+    if (action.type === 'reminder') {
+      return action.minutes
+        ? { status: 'reminder_set', action, minutes: action.minutes }
+        : { status: 'unsupported', action, reason: 'minutes_missing' };
+    }
     if (action.type === 'timer') {
       // The shell owns the countdown + notification; never block here.
       return action.minutes

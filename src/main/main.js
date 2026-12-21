@@ -4,7 +4,7 @@
  * Floating command bar (Ctrl+Space), Esc stops everything,
  * risky actions ask first. Local commands need no API key.
  */
-const { app, BrowserWindow, globalShortcut, ipcMain, dialog } =
+const { app, BrowserWindow, globalShortcut, ipcMain, dialog, Notification } =
   require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -67,8 +67,28 @@ app.whenReady().then(() => {
 app.on('will-quit', () => globalShortcut.unregisterAll());
 app.on('window-all-closed', () => app.quit());
 
+// Timers and reminders actually fire: a Windows notification at the
+// due time (the executor only validates; the shell owns the clock).
+function scheduleNotice(minutes, title, body) {
+  const ms = Math.min(minutes, 1440) * 60 * 1000;
+  setTimeout(() => {
+    if (Notification.isSupported()) new Notification({ title, body }).show();
+    if (win) { win.show(); win.focus(); }
+  }, ms);
+  return new Date(Date.now() + ms).toISOString();
+}
+
 ipcMain.handle('sonara:command', async (_event, text) => {
   const action = parseCommand(text);
+  if (action.type === 'timer' && action.minutes) {
+    const dueAt = scheduleNotice(action.minutes, 'Sonara timer',
+      `${action.minutes} minute ka timer khatam ho gaya.`);
+    return { status: 'timer_set', action, minutes: action.minutes, dueAt };
+  }
+  if (action.type === 'reminder' && action.minutes) {
+    const dueAt = scheduleNotice(action.minutes, 'Sonara yaad dehani', action.text);
+    return { status: 'reminder_set', action, minutes: action.minutes, dueAt };
+  }
   if (action.type === 'note' && action.text) {
     return { status: 'note_saved', action, file: saveNote(action.text) };
   }

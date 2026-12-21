@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.0 — 2026-12-21
+
+Research-driven update: wake phrases, reminders and command history are
+what current voice assistants lead with, so Sonara now has them — plus a
+fix so timers actually notify instead of silently expiring.
+
+- Wake phrase: "Sonara, Chrome kholo" / "Hey Sonara, awaz barhao";
+  bare "Sonara" wakes the bar. Risky commands still need approval.
+- Reminders: "Das minute baad yaad dilao paani peena hai" and
+  "Remind me in 5 minutes to call ammi" — Windows notification at due time
+- Timer fix: the shell now schedules the countdown and notifies
+- "PC lock karo" locks Windows (safe, reversible)
+- Command history with Up/Down keys, in memory only
+- Tests: 26 → 31, all passing
+
 ## v0.2.1 — 2026-12-21
 
 - Hindi language added: Devanagari commands like "क्रोम खोलो" and "नीचे स्क्रॉल करो"
@@ -32,6 +47,6 @@ First release of Sonara AI Assistant.
 ### Coming next
 
 - AI brain with free Gemini / OpenRouter models, so natural sentences work too
-- "Hey Sonara" wake phrase with local speech recognition
+- Always-listening "Hey Sonara" with local speech recognition (wake phrase parsing shipped in v0.3.0)
 - Click targeting ("Review button par click karo")
 - Windows installer release

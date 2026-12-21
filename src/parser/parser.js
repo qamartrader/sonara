@@ -107,6 +107,36 @@ function parseCommand(input) {
   const base = { raw, language: detectLanguage(text) };
   if (!text) return { ...base, type: 'unknown', reason: 'empty' };
 
+  // 0) Wake phrase: "Sonara, Chrome kholo" / "Hey Sonara, awaz barhao".
+  // Bare "Sonara" just wakes the bar; with a command, parse the rest.
+  const wake = text.match(/^(?:hey |hi |oye |o )?sonara[\s,]+(.+)$/);
+  if (wake) {
+    const inner = parseCommand(wake[1]);
+    return { ...inner, raw, wakePhrase: true };
+  }
+  if (/^(?:hey |hi )?sonara$/.test(text)) {
+    return { ...base, type: 'wake', wakePhrase: true };
+  }
+
+  // 0b) Reminder: "das minute baad yaad dilao paani peena hai",
+  // "remind me in 10 minutes to drink water", "5 minute baad yaad dilana meeting".
+  const rem = text.match(/^(?:remind me in|yaad dilao|yaad dilana)\s+(\d{1,3}|[a-z]+)\s*(?:minutes|minute|min)\b\s*(?:baad|mein|later)?\s*(?:to\s+)?(.+)$/)
+    || text.match(/^(\d{1,3}|[a-z]+)\s*(?:minutes|minute|min)\b\s+baad\s+(?:yaad dilao|yaad dilana|remind karo)\s+(.+)$/);
+  if (rem) {
+    const minutes = /^\d+$/.test(rem[1]) ? Number(rem[1]) : NUMBER_WORDS[rem[1]];
+    if (minutes && minutes >= 1 && minutes <= 1440 && rem[2].trim()) {
+      return { ...base, type: 'reminder', minutes, text: rem[2].trim() };
+    }
+    return { ...base, type: 'reminder', minutes: null, reason: 'minutes_missing' };
+  }
+
+  // 0c) Lock the PC: "pc lock karo", "computer lock kar do", "lock screen".
+  if (/\b(pc|computer|screen|windows)\s+lock\b/.test(text) ||
+      /\block\s+(karo|kar do|the pc|my pc|screen)\b/.test(text) ||
+      text.includes('کمپیوٹر لاک')) {
+    return { ...base, type: 'lock_pc' };
+  }
+
   // 1) Risky verbs first: they must be flagged even inside other phrasing.
   for (const { verb, re } of RISKY_PATTERNS) {
     if (re.test(text)) {

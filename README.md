@@ -9,10 +9,10 @@ Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and En
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen?style=flat-square)
 ![CI](https://github.com/qamartrader/sonara/actions/workflows/test.yml/badge.svg?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-v0.2.0-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-v0.3.0-orange?style=flat-square)
 
 </div>
 
@@ -31,7 +31,7 @@ first-class commands, not translations.
 
 ---
 
-## ✨ What you can do in v0.2.0
+## ✨ What you can do in v0.3.0
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
@@ -45,6 +45,10 @@ first-class commands, not translations.
 - **Gana control** — “Gana chalao”, “Pause karo”, “Agla gana”, “Pichla gana”
 - **Timer** — “Das minute timer lagao” / “5 minute ka timer lagao”
 - **Roshni** — “Roshni barhao”, “Brightness kam karo” (laptop screen)
+- **Wake phrase** — “Sonara, Chrome kholo” / “Hey Sonara, awaz barhao” (risky commands still ask first)
+- **Yaad dehani** — “Das minute baad yaad dilao paani peena hai” → Windows notification at the due time; timers now notify too
+- **PC lock** — “PC lock karo” locks Windows instantly
+- **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
 
 Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 
@@ -70,6 +74,9 @@ Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 | `Roshni barhao` | Brightness up | Laptop screen +10% |
 | `کروم کھولو` | Open Chrome (Urdu script) | Chrome launch |
 | `नीचे स्क्रॉल करो` | Scroll down (Hindi) | Page down |
+| `Sonara, Chrome kholo` | Hey Sonara, open Chrome | Wake phrase + command |
+| `Das minute baad yaad dilao paani peena hai` | Remind me in 10 minutes… | Notification in 10 min |
+| `PC lock karo` | Lock the PC | Windows lock screen |
 
 ## 🚀 Setup
 
@@ -96,7 +103,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v0.2.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v0.3.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 

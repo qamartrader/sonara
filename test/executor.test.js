@@ -63,3 +63,13 @@ test('timer is handed to the shell, never blocks the executor', async () => {
   assert.equal(r.status, 'timer_set');
   assert.equal(r.minutes, 10);
 });
+
+test('lock pc builds the Windows lock command', () => {
+  assert.match(buildCommand({ type: 'lock_pc' }), /LockWorkStation/);
+});
+test('reminder and wake are handled without a shell command', async () => {
+  const ex = new Executor({ dryRun: true });
+  assert.equal((await ex.execute({ type: 'wake' })).status, 'awake');
+  const r = await ex.execute({ type: 'reminder', minutes: 10, text: 'paani' });
+  assert.equal(r.status, 'reminder_set'); assert.equal(r.minutes, 10);
+});

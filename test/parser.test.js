@@ -131,3 +131,26 @@ test('brightness up and down', () => {
   assert.equal(parseCommand('roshni barhao').direction, 'up');
   assert.equal(parseCommand('brightness kam karo').direction, 'down');
 });
+
+test('wake phrase: Sonara prefix parses the real command', () => {
+  const a = parseCommand('Sonara, Chrome kholo');
+  assert.equal(a.type, 'open_app'); assert.equal(a.app, 'chrome');
+  assert.equal(a.wakePhrase, true);
+  assert.equal(parseCommand('Hey Sonara awaz barhao').type, 'volume');
+  assert.equal(parseCommand('Sonara').type, 'wake');
+  // Wake phrase must not bypass risky approval.
+  assert.equal(parseCommand('Sonara, ye file delete karo').requiresApproval, true);
+});
+
+test('reminder with spoken and digit minutes', () => {
+  const a = parseCommand('das minute baad yaad dilao paani peena hai');
+  assert.deepEqual([a.type, a.minutes, a.text], ['reminder', 10, 'paani peena hai']);
+  const b = parseCommand('remind me in 5 minutes to call ammi');
+  assert.deepEqual([b.type, b.minutes, b.text], ['reminder', 5, 'call ammi']);
+});
+
+test('lock pc in Roman Urdu and English, not shutdown', () => {
+  assert.equal(parseCommand('pc lock karo').type, 'lock_pc');
+  assert.equal(parseCommand('lock the pc').type, 'lock_pc');
+  assert.equal(parseCommand('computer band karo').type, 'risky');
+});

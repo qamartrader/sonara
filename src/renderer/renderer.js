@@ -13,6 +13,9 @@ const STATUS_UR = {
   unsupported_platform: 'Ye sirf Windows par chalta hai',
   stopped: 'Sab rok diya ⛔',
   error: 'Kuch ghalat ho gaya',
+  awake: 'Haan, sun raha hoon — bolo 🎙️',
+  timer_set: 'Timer lag gaya ⏰',
+  reminder_set: 'Yaad dehani lag gayi 🔔',
 };
 
 async function run(text) {
@@ -29,8 +32,27 @@ async function run(text) {
   }
 }
 
+// Command history: Up/Down recalls earlier commands this session.
+// Kept in memory only — nothing is written to disk.
+const history = [];
+let historyAt = -1;
 input.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') run(input.value);
+  if (e.key === 'Enter') {
+    const cmd = input.value.trim();
+    if (cmd && history[history.length - 1] !== cmd) history.push(cmd);
+    historyAt = history.length;
+    run(input.value);
+  }
+  if (e.key === 'ArrowUp' && history.length) {
+    e.preventDefault();
+    historyAt = Math.max(0, historyAt - 1);
+    input.value = history[historyAt];
+  }
+  if (e.key === 'ArrowDown' && history.length) {
+    e.preventDefault();
+    historyAt = Math.min(history.length, historyAt + 1);
+    input.value = historyAt === history.length ? '' : history[historyAt];
+  }
   if (e.key === 'Escape') window.sonara.hide();
 });
 document.querySelectorAll('.chips button').forEach((b) =>
