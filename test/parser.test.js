@@ -169,3 +169,26 @@ test('clipboard commands in Roman Urdu, Hindi, Urdu and English', () => {
   // Wake phrase works with clipboard too.
   assert.equal(parseCommand('Sonara, paste karo').type, 'clipboard_paste');
 });
+
+test('voice snippets save, use and list (v0.5.0)', () => {
+  const { upsertSnippet, findSnippet, listSnippets, parseStore } =
+    require('../src/snippets/snippets');
+  const save = parseCommand('Snippet banao salaam: Assalam o Alaikum doston');
+  assert.equal(save.type, 'snippet_save');
+  assert.equal(save.name, 'salaam');
+  assert.equal(save.text, 'Assalam o Alaikum doston');
+  // Snippet text mentioning a risky word stays a snippet, not risky.
+  assert.equal(parseCommand('Snippet banao note: delete wala button mat dabana').type,
+    'snippet_save');
+  assert.equal(parseCommand('Yaad rakho address matlab Lahore, Pakistan').type,
+    'snippet_save');
+  assert.deepEqual(
+    (({ type, name }) => ({ type, name }))(parseCommand('Snippet salaam likho')),
+    { type: 'snippet_use', name: 'salaam' });
+  assert.equal(parseCommand('Snippets dikhao').type, 'snippet_list');
+  const saved = upsertSnippet({}, ' Salaam ', 'Assalam o Alaikum');
+  assert.equal(saved.ok, true);
+  assert.equal(findSnippet(saved.store, 'salaam').text, 'Assalam o Alaikum');
+  assert.deepEqual(listSnippets(saved.store), ['salaam']);
+  assert.deepEqual(parseStore('not json'), {});
+});

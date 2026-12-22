@@ -10,6 +10,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { parseCommand } = require('../parser/parser');
 const { Executor } = require('../executor/executor');
+const { upsertSnippet, findSnippet, listSnippets, parseStore } =
+  require('../snippets/snippets');
 
 let win = null;
 const executor = new Executor({
@@ -34,6 +36,16 @@ function saveNote(text) {
   const file = path.join(dir, 'notes.txt');
   fs.appendFileSync(file, `[${new Date().toISOString()}] ${text}\n`, 'utf8');
   return file;
+}
+
+function snippetFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'snippets.json');
+}
+function loadSnippets() {
+  try { return parseStore(fs.readFileSync(snippetFile(), 'utf8')); }
+  catch { return {}; }
 }
 
 function createWindow() {
@@ -91,6 +103,20 @@ ipcMain.handle('sonara:command', async (_event, text) => {
   }
   if (action.type === 'note' && action.text) {
     return { status: 'note_saved', action, file: saveNote(action.text) };
+  }
+  if (action.type === 'snippet_save') {
+    const result = upsertSnippet(loadSnippets(), action.name, action.text);
+    if (!result.ok) return { status: 'unsupported', action, reason: result.reason };
+    fs.writeFileSync(snippetFile(), JSON.stringify(result.store, null, 2), 'utf8');
+    return { status: 'snippet_saved', action, name: result.name };
+  }
+  if (action.type === 'snippet_list') {
+    return { status: 'snippet_list', action, names: listSnippets(loadSnippets()) };
+  }
+  if (action.type === 'snippet_use') {
+    const found = findSnippet(loadSnippets(), action.name);
+    if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
+    return executor.execute({ type: 'type_text', text: found.text, raw: action.raw });
   }
   return executor.execute(action);
 });

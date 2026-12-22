@@ -162,6 +162,25 @@ function parseCommand(input) {
     return { ...base, type: 'clipboard_read' };
   }
 
+  // 0e) Voice snippets (v0.5.0): trending dictation tools ship spoken
+  // snippets/shortcuts. "Snippet banao salaam: Assalam o Alaikum" saves,
+  // "Snippet salaam likho" types it, "Snippets dikhao" lists names.
+  // Saved text is typed verbatim later, so save/use parse before risky
+  // verbs: a snippet containing "delete" must never trigger approval.
+  const snipSave = text.match(/^(?:snippet|shortcut) (?:banao|bana do|save karo)\s+([^:]{1,40})\s*:\s*(.+)$/)
+    || text.match(/^yaad rakho\s+(.{1,40}?)\s+matlab\s+(.+)$/);
+  if (snipSave) {
+    const idx = raw.toLowerCase().lastIndexOf(snipSave[2]);
+    return { ...base, type: 'snippet_save', name: snipSave[1].trim(),
+             text: idx >= 0 ? raw.slice(idx).trim() : snipSave[2].trim() };
+  }
+  if (/^(?:snippets? (?:dikhao|list karo|batao)|meray snippets|mere snippets)$/.test(text)) {
+    return { ...base, type: 'snippet_list' };
+  }
+  const snipUse = text.match(/^(?:snippet|shortcut)\s+(.{1,40}?)\s+(?:likho|chalao|type karo)$/)
+    || text.match(/^(.{1,40}?)\s+(?:snippet|shortcut)\s+(?:likho|chalao)$/);
+  if (snipUse) return { ...base, type: 'snippet_use', name: snipUse[1].trim() };
+
   // 1) Risky verbs first: they must be flagged even inside other phrasing.
   for (const { verb, re } of RISKY_PATTERNS) {
     if (re.test(text)) {

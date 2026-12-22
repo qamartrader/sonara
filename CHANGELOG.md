@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.0 — 2026-12-22
+
+Research-driven update: leading dictation/voice tools (OpenWhisper,
+light-whisper, Jarvis) now lead with spoken snippets, personal
+dictionaries and reusable text. Sonara gets voice snippets.
+
+- "Snippet banao salaam: Assalam o Alaikum doston" saves a short spoken
+  name for a full text; "Snippet salaam likho" types it anywhere
+- "Yaad rakho address matlab Lahore, Pakistan" phrasing too;
+  "Snippets dikhao" lists saved names
+- Stored locally only in Documents/Sonara/snippets.json — no cloud,
+  no account; snippet text mentioning risky words never triggers
+  the approval flow, it is typed verbatim
+- Tests: 33 → 34, all passing
+
 ## v0.4.0 — 2026-12-22
 
 Research-driven update: today's leading voice tools (OpenWhispr, Dictum,

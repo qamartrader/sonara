@@ -85,6 +85,17 @@ Spotify, Terminal, Camera, Photos.
 | `Sab select karo` · `Select all` | Sab select (Ctrl+A) |
 | `Clipboard mein kya hai` | Clipboard ka text parho |
 
+## Voice snippets (v0.5)
+
+| Bolo | Action |
+| --- | --- |
+| `Snippet banao salaam: Assalam o Alaikum doston` | Snippet save (local file) |
+| `Yaad rakho address matlab Lahore, Pakistan` | Snippet save, doosri phrasing |
+| `Snippet salaam likho` | Poora text focused window mein type |
+| `Snippets dikhao` | Saved snippet naam ki list |
+
+Snippets sirf tumhare PC par `Documents/Sonara/snippets.json` mein rehte hain.
+
 ## ⚠️ Risky commands — hamesha ijazat pehle
 
 Ye commands **kabhi khud nahi chalte**. Sonara pehle poochhta hai,

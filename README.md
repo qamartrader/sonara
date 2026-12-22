@@ -9,10 +9,10 @@ Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and En
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-34%20passing-brightgreen?style=flat-square)
 ![CI](https://github.com/qamartrader/sonara/actions/workflows/test.yml/badge.svg?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-v0.4.0-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-v0.5.0-orange?style=flat-square)
 
 </div>
 
@@ -31,7 +31,7 @@ first-class commands, not translations.
 
 ---
 
-## ✨ What you can do in v0.4.0
+## ✨ What you can do in v0.5.0
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
@@ -50,6 +50,7 @@ first-class commands, not translations.
 - **PC lock** — “PC lock karo” locks Windows instantly
 - **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
 - **Clipboard** — “Copy karo Assalamualaikum doston”, “Paste karo” / “Chipka do”, “Sab select karo”, “Clipboard mein kya hai”
+- **Voice snippets** — “Snippet banao salaam: Assalam o Alaikum doston” once, then “Snippet salaam likho” types the whole thing; stored locally in `Documents/Sonara/snippets.json`, “Snippets dikhao” lists them
 
 Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 
@@ -81,6 +82,8 @@ Full list with every phrasing: **[docs/commands.md](docs/commands.md)**
 | `Copy karo Assalamualaikum doston` | Copy this text | Text on clipboard |
 | `Paste karo` / `Chipka do` | Paste | Ctrl+V |
 | `Sab select karo` | Select all | Ctrl+A |
+| `Snippet banao salaam: Assalam o Alaikum` | Save a voice snippet | Stored locally |
+| `Snippet salaam likho` | Type my salaam snippet | Full text typed |
 
 ## 🚀 Setup
 
@@ -107,7 +110,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v0.4.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v0.5.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 
@@ -142,7 +145,7 @@ you chose. Check provider pricing before enabling live AI voice.
 
 ```powershell
 npm install
-npm test                 # 26 parser + executor tests
+npm test                 # 34 parser + executor tests
 npm start                # run in development
 npm run pack:win         # build Windows installer into dist/
 ```
@@ -153,6 +156,7 @@ Project layout:
 src/parser/     pure-JS command parser (Hindi / Roman Urdu / Urdu / English)
 src/executor/   Windows actions via PowerShell, approvals + Esc stop
 src/main/       Electron main process, Ctrl+Space bar, approval dialog
+src/snippets/   local voice-snippet store (pure helpers)
 src/renderer/   floating command bar UI
 test/           node:test suites
 docs/           command reference
