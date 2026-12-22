@@ -84,3 +84,11 @@ test('clipboard builds allow-listed, escaped commands', async () => {
   assert.match(buildCommand({ type: 'select_all' }), /\^a/);
   assert.equal(buildCommand({ type: 'clipboard_read' }), 'Get-Clipboard');
 });
+
+test('voice editing builds allow-listed key commands (v0.6.0)', () => {
+  assert.match(buildCommand({ type: 'edit', action: 'undo' }), /\^z/);
+  assert.match(buildCommand({ type: 'edit', action: 'redo' }), /\^y/);
+  assert.match(buildCommand({ type: 'edit', action: 'save' }), /\^s/);
+  assert.match(buildCommand({ type: 'edit', action: 'delete_last_word' }), /BACKSPACE/);
+  assert.equal(buildCommand({ type: 'edit', action: 'nope' }), null);
+});

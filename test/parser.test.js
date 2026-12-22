@@ -192,3 +192,17 @@ test('voice snippets save, use and list (v0.5.0)', () => {
   assert.deepEqual(listSnippets(saved.store), ['salaam']);
   assert.deepEqual(parseStore('not json'), {});
 });
+
+test('voice editing undo redo save delete-last-word (v0.6.0)', () => {
+  assert.deepEqual([parseCommand('undo karo').type, parseCommand('undo karo').action], ['edit', 'undo']);
+  assert.equal(parseCommand('wapas lo').action, 'undo');
+  assert.equal(parseCommand('redo karo').action, 'redo');
+  assert.equal(parseCommand('save karo').action, 'save');
+  assert.equal(parseCommand('akhri lafz mitao').action, 'delete_last_word');
+  assert.equal(parseCommand('nayi line').action, 'new_line');
+  assert.equal(parseCommand('naya paragraph').action, 'new_paragraph');
+  assert.equal(parseCommand('Sonara, undo karo').action, 'undo');
+  // Editing phrases must not weaken risky approval for real deletions.
+  assert.equal(parseCommand('ye file delete karo').type, 'risky');
+  assert.equal(parseCommand('message bhej do').requiresApproval, true);
+});

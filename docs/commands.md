@@ -108,3 +108,16 @@ aur “haan” ke baad bhi aakhri click tumhe khud karna hota hai:
 - `Computer band karo` · `Restart karo` (shutdown/restart)
 
 **Esc** dabate hi chal raha kaam ruk jata hai aur baaki queue block ho jati hai.
+
+## Voice editing (v0.6)
+
+| Command | Kaam |
+|---|---|
+| `Undo karo` · `Wapas lo` · `पूर्ववत करो` · `واپس لو` | Undo (Ctrl+Z) |
+| `Redo karo` · `Phir se karo` | Redo (Ctrl+Y) |
+| `Save karo` · `सेव करो` · `محفوظ کرو` | File save (Ctrl+S) |
+| `Akhri lafz mitao` · `Delete last word` | Aakhri lafz delete |
+| `Nayi line` · `Naya paragraph` | New line / paragraph |
+
+Sirf exact editing phrases chalti hain — `ye file delete karo` par
+approval wala safety rule waisa hi qaim hai.

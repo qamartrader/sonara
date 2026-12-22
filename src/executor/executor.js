@@ -178,6 +178,12 @@ function buildCommand(action, options = {}) {
       return sendKeysScript('^a');
     case 'clipboard_read':
       return 'Get-Clipboard';
+    case 'edit': {
+      const keys = { undo: '^z', redo: '^y', save: '^s',
+        delete_last_word: '^+{LEFT}{BACKSPACE}',
+        new_line: '{ENTER}', new_paragraph: '{ENTER}{ENTER}' }[action.action];
+      return keys ? sendKeysScript(keys) : null;
+    }
     case 'lock_pc':
       // Locking is safe and reversible (the user signs back in).
       return 'rundll32.exe user32.dll,LockWorkStation';

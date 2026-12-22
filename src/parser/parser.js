@@ -181,6 +181,21 @@ function parseCommand(input) {
     || text.match(/^(.{1,40}?)\s+(?:snippet|shortcut)\s+(?:likho|chalao)$/);
   if (snipUse) return { ...base, type: 'snippet_use', name: snipUse[1].trim() };
 
+  // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
+  // Anchored exact phrases only, parsed before risky verbs so
+  // "akhri lafz mitao" edits text, while "file delete karo" stays risky.
+  const EDITING = [
+    ['undo', /^(?:undo karo|undo|wapas lo|wapis lo|peeche karo|पूर्ववत करो|واپس لو)$/],
+    ['redo', /^(?:redo karo|redo|phir se karo|dobara karo|फिर से करो|دوبارہ کرو)$/],
+    ['save', /^(?:save karo|save kar do|save|file save karo|सेव करो|محفوظ کرو|فائل محفوظ کرو)$/],
+    ['delete_last_word', /^(?:akhri lafz mitao|akhri lafz hatao|last word delete karo|delete last word|आखिरी शब्द मिटाओ|آخری لفظ مٹاؤ)$/],
+    ['new_line', /^(?:nayi line|nai line|new line|नई लाइन|نئی لائن)$/],
+    ['new_paragraph', /^(?:naya paragraph|new paragraph|नया पैराग्राफ|نیا پیراگراف)$/],
+  ];
+  for (const [action, re] of EDITING) {
+    if (re.test(text)) return { ...base, type: 'edit', action };
+  }
+
   // 1) Risky verbs first: they must be flagged even inside other phrasing.
   for (const { verb, re } of RISKY_PATTERNS) {
     if (re.test(text)) {

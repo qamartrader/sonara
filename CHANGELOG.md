@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.6.0 — 2026-12-23
+
+Research-driven update: current voice/dictation tools (Wheelhouse,
+SpeakoFlow, OpenDictate) lead with voice editing — undo, redo, save,
+fix the last word without touching the keyboard. Sonara now edits too.
+
+- "Undo karo" / "Wapas lo", "Redo karo" / "Phir se karo",
+  "Save karo", "Akhri lafz mitao", "Nayi line", "Naya paragraph"
+  in Hindi, Roman Urdu, Urdu and English
+- Exact phrases only: "ye file delete karo" still needs approval,
+  editing never weakens the safety flow
+- Tests: 34 → 36, all passing
+
 ## v0.5.0 — 2026-12-22
 
 Research-driven update: leading dictation/voice tools (OpenWhisper,
