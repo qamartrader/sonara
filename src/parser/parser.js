@@ -181,6 +181,24 @@ function parseCommand(input) {
     || text.match(/^(.{1,40}?)\s+(?:snippet|shortcut)\s+(?:likho|chalao)$/);
   if (snipUse) return { ...base, type: 'snippet_use', name: snipUse[1].trim() };
 
+  // 0g) Voice macros (v0.7.0): leading voice tools ship multi-step
+  // macros. "Macro banao subah: Chrome kholo; awaz barhao" saves a
+  // chain (steps split on ';' or ' phir '), "Macro subah chalao" runs
+  // it, "Macros dikhao" lists names. Steps are validated against this
+  // same parser before saving/running (src/macros): risky or nested
+  // macro steps are refused, so a chain cannot bypass approval.
+  const macroSave = text.match(/^(?:macro|routine) (?:banao|bana do|save karo|create)\s+([^:]{1,40})\s*:\s*(.+)$/);
+  if (macroSave) {
+    const steps = macroSave[2].split(/;|\s+phir\s+/).map((x) => x.trim()).filter(Boolean);
+    return { ...base, type: 'macro_save', name: macroSave[1].trim(), steps };
+  }
+  if (/^(?:macros? (?:dikhao|list karo|batao)|meray macros|mere macros|मैक्रोज़ दिखाओ|میکروز دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'macro_list' };
+  }
+  const macroRun = text.match(/^(?:macro|routine)\s+(.{1,40}?)\s+(?:chalao|chala do|run karo|run)$/)
+    || text.match(/^(.{1,40}?)\s+(?:macro|routine)\s+(?:chalao|chala do)$/);
+  if (macroRun) return { ...base, type: 'macro_run', name: macroRun[1].trim() };
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.

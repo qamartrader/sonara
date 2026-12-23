@@ -206,3 +206,31 @@ test('voice editing undo redo save delete-last-word (v0.6.0)', () => {
   assert.equal(parseCommand('ye file delete karo').type, 'risky');
   assert.equal(parseCommand('message bhej do').requiresApproval, true);
 });
+
+test('voice macros save, run and list (v0.7.0)', () => {
+  const { upsertMacro, findMacro, listMacros, validateSteps } =
+    require('../src/macros/macros');
+  const save = parseCommand('Macro banao subah: Chrome kholo; awaz barhao; screenshot lo');
+  assert.equal(save.type, 'macro_save');
+  assert.equal(save.name, 'subah');
+  assert.deepEqual(save.steps, ['chrome kholo', 'awaz barhao', 'screenshot lo']);
+  assert.deepEqual(parseCommand('Macro banao kaam: notepad kholo phir save karo').steps,
+    ['notepad kholo', 'save karo']);
+  assert.deepEqual(
+    (({ type, name }) => ({ type, name }))(parseCommand('Macro subah chalao')),
+    { type: 'macro_run', name: 'subah' });
+  assert.equal(parseCommand('Macros dikhao').type, 'macro_list');
+  assert.equal(parseCommand('Sonara, macro subah chalao').type, 'macro_run');
+  const saved = upsertMacro({}, 'Subah', save.steps, parseCommand);
+  assert.equal(saved.ok, true);
+  assert.deepEqual(findMacro(saved.store, 'subah').steps, save.steps);
+  assert.deepEqual(listMacros(saved.store), ['subah']);
+  // A chain can never smuggle a risky, unknown or nested-macro step.
+  assert.equal(validateSteps(['chrome kholo', 'ye file delete karo'], parseCommand).reason, 'risky_step');
+  assert.equal(validateSteps(['message bhej do'], parseCommand).reason, 'risky_step');
+  assert.equal(validateSteps(['macro subah chalao'], parseCommand).reason, 'nested_macro');
+  assert.equal(validateSteps(['blah blah blah'], parseCommand).reason, 'unknown_step');
+  assert.equal(validateSteps(Array(9).fill('awaz barhao'), parseCommand).reason, 'too_many_steps');
+  // Real risky commands still ask for approval outside macros.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});

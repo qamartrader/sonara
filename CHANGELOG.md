@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.7.0 — 2026-12-23
+
+Research: current voice/dictation tools (YazSes, Voquill, Samsara)
+lead with multi-step voice macros — one spoken name runs a chain.
+
+- Voice macros: "Macro banao subah: Chrome kholo; awaz barhao;
+  screenshot lo" (steps split on ';' or ' phir '), "Macro subah
+  chalao" runs the chain in order, "Macros dikhao" lists names
+- Stored locally only in Documents/Sonara/macros.json, max 8 steps
+- Safety: every step is validated with the real parser on save AND
+  on run — risky (send/delete/buy/pay/shutdown), unknown or nested
+  macro steps are refused; Esc stops the rest of the chain
+- Tests: 36 → 37, all passing
+
 ## v0.6.0 — 2026-12-23
 
 Research-driven update: current voice/dictation tools (Wheelhouse,

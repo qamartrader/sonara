@@ -121,3 +121,18 @@ aur “haan” ke baad bhi aakhri click tumhe khud karna hota hai:
 
 Sirf exact editing phrases chalti hain — `ye file delete karo` par
 approval wala safety rule waisa hi qaim hai.
+
+
+## Voice macros (v0.7)
+
+| Bolo | Action |
+| --- | --- |
+| `Macro banao subah: Chrome kholo; awaz barhao; screenshot lo` | Chain save (local file, zyada se zyada 8 steps) |
+| `Macro banao kaam: notepad kholo phir save karo` | Steps `phir` se bhi alag ho sakte hain |
+| `Macro subah chalao` | Poori chain tartib se chalao |
+| `Macros dikhao` | Saved macro naam ki list |
+
+Macros sirf tumhare PC par `Documents/Sonara/macros.json` mein rehte
+hain. Risky step (send/delete/buy/pay/shutdown), na-maloom command ya
+macro ke andar macro save/run dono waqt refuse ho jata hai — chain
+approval ko bypass nahi kar sakti. **Esc** baaki chain rok deta hai.

@@ -12,6 +12,7 @@ const { parseCommand } = require('../parser/parser');
 const { Executor } = require('../executor/executor');
 const { upsertSnippet, findSnippet, listSnippets, parseStore } =
   require('../snippets/snippets');
+const macros = require('../macros/macros');
 
 let win = null;
 const executor = new Executor({
@@ -45,6 +46,15 @@ function snippetFile() {
 }
 function loadSnippets() {
   try { return parseStore(fs.readFileSync(snippetFile(), 'utf8')); }
+  catch { return {}; }
+}
+function macroFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'macros.json');
+}
+function loadMacros() {
+  try { return macros.parseStore(fs.readFileSync(macroFile(), 'utf8')); }
   catch { return {}; }
 }
 
@@ -90,7 +100,7 @@ function scheduleNotice(minutes, title, body) {
   return new Date(Date.now() + ms).toISOString();
 }
 
-ipcMain.handle('sonara:command', async (_event, text) => {
+async function runCommand(text) {
   const action = parseCommand(text);
   if (action.type === 'timer' && action.minutes) {
     const dueAt = scheduleNotice(action.minutes, 'Sonara timer',
@@ -118,7 +128,31 @@ ipcMain.handle('sonara:command', async (_event, text) => {
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
     return executor.execute({ type: 'type_text', text: found.text, raw: action.raw });
   }
+  if (action.type === 'macro_save') {
+    const result = macros.upsertMacro(loadMacros(), action.name, action.steps, parseCommand);
+    if (!result.ok) return { status: 'unsupported', action, reason: result.reason, step: result.step };
+    fs.writeFileSync(macroFile(), JSON.stringify(result.store, null, 2), 'utf8');
+    return { status: 'macro_saved', action, name: result.name, steps: result.steps };
+  }
+  if (action.type === 'macro_list') {
+    return { status: 'macro_list', action, names: macros.listMacros(loadMacros()) };
+  }
+  if (action.type === 'macro_run') {
+    const found = macros.findMacro(loadMacros(), action.name);
+    if (!found.ok) return { status: 'unsupported', action, reason: 'macro_not_found' };
+    // Re-validate at run time too: a hand-edited macros.json must not
+    // smuggle a risky or nested step past the approval dialog.
+    const check = macros.validateSteps(found.steps, parseCommand);
+    if (!check.ok) return { status: 'unsupported', action, reason: check.reason, step: check.step };
+    const results = [];
+    for (const step of check.steps) {
+      if (executor.stopped) break; // Esc stops the rest of the chain
+      results.push(await runCommand(step));
+    }
+    return { status: 'macro_done', action, name: found.name, results };
+  }
   return executor.execute(action);
-});
+}
+ipcMain.handle('sonara:command', (_event, text) => runCommand(text));
 ipcMain.handle('sonara:stop', () => { executor.stop(); return { status: 'stopped' }; });
 ipcMain.handle('sonara:hide', () => { win.hide(); return { status: 'hidden' }; });
