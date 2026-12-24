@@ -215,6 +215,18 @@ function parseCommand(input) {
     return { ...base, type: 'dictionary_list' };
   }
 
+  // 0i) Dictation history (v0.9.0): trending dictation tools keep a
+  // searchable history so lost text can be copied again. Exact
+  // phrases only, parsed before risky verbs.
+  if (/^(?:history dikhao|dictation history|meri history|history list karo|इतिहास दिखाओ|ہسٹری دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'history_list' };
+  }
+  const histSearch = text.match(/^(?:history mein dhoondo|history me dhoondo|history search karo|search history)\s+(.+)$/);
+  if (histSearch) return { ...base, type: 'history_search', query: histSearch[1].trim() };
+  if (/^(?:pichli dictation copy karo|aakhri dictation copy karo|last dictation copy karo|copy last dictation|पिछली डिक्टेशन कॉपी करो|پچھلی ڈکٹیشن کاپی کرو)$/.test(text)) {
+    return { ...base, type: 'history_copy_latest' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.

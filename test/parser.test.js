@@ -259,3 +259,27 @@ test('personal dictionary save, list and spelling fix (v0.8.0)', () => {
   // Real risky commands still ask for approval outside the dictionary.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('dictation history list, search, copy latest (v0.9.0)', () => {
+  const { addEntry, searchHistory, latestEntry, parseStore, MAX_ENTRIES } =
+    require('../src/history/history');
+  assert.equal(parseCommand('History dikhao').type, 'history_list');
+  assert.equal(parseCommand('Sonara, history dikhao').type, 'history_list');
+  assert.deepEqual(
+    (({ type, query }) => ({ type, query }))(parseCommand('History mein dhoondo meeting')),
+    { type: 'history_search', query: 'meeting' });
+  assert.equal(parseCommand('Pichli dictation copy karo').type, 'history_copy_latest');
+  let list = addEntry([], 'meeting kal das baje', 'typed', '2026-12-25T00:00:00Z');
+  list = addEntry(list, 'meeting kal das baje', 'typed'); // consecutive dup collapses
+  assert.equal(list.length, 1);
+  list = addEntry(list, 'Assalam o Alaikum', 'clipboard');
+  assert.equal(latestEntry(list).text, 'Assalam o Alaikum');
+  assert.equal(searchHistory(list, 'MEETING').length, 1);
+  assert.equal(searchHistory(list, '').length, 2);
+  for (let i = 0; i < 60; i++) list = addEntry(list, 'line ' + i, 'typed');
+  assert.equal(list.length, MAX_ENTRIES);
+  assert.deepEqual(parseStore('not json'), []);
+  assert.deepEqual(parseStore('[{"text":" ok "},{"bad":1}]').map((e) => e.text), ['ok']);
+  // Real risky commands still ask for approval outside history.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});

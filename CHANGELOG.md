@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.9.0 — 2026-12-25
+
+Research: trending dictation tools (dictate, typeless-but-free,
+OpenWispr, WhisPaste) lead with searchable dictation history —
+every dictation kept, one action to copy it again. Sonara gets
+one, local-only.
+
+- Typed and copied text is recorded automatically (last 50 entries,
+  consecutive duplicates collapsed) in Documents/Sonara/history.json
+- "History dikhao" lists entries, "History mein dhoondo <lafz>"
+  searches them, "Pichli dictation copy karo" puts the latest
+  entry back on the clipboard
+- Local only — no cloud, no account; exact phrases only, real
+  delete/send still asks for approval first
+- Tests: 38 -> 39, all passing
+
 ## v0.8.0 — 2026-12-24
 
 Research: trending dictation tools (Handy, OpenWhispr, OpenDictate,

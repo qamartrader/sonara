@@ -149,3 +149,14 @@ Dictionary sirf tumhare PC par `Documents/Sonara/dictionary.json` mein
 rehti hai. Jab Sonara dictated text type kare ya clipboard par rakhe,
 saved lafz khud sahi spelling mein badal jate hain — sirf poore lafz,
 commands kabhi nahi badalte.
+
+## Dictation history (v0.9)
+
+| Bolo | Action |
+| --- | --- |
+| `History dikhao` | Pichli typed/copied lines ki list |
+| `History mein dhoondo meeting` | History mein lafz search |
+| `Pichli dictation copy karo` | Aakhri line dobara clipboard par |
+
+Har typed/copied line khud save hoti hai — sirf tumhare PC par
+`Documents/Sonara/history.json` mein, aakhri 50 entries. Cloud nahi.

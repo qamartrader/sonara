@@ -14,6 +14,7 @@ const { upsertSnippet, findSnippet, listSnippets, parseStore } =
   require('../snippets/snippets');
 const macros = require('../macros/macros');
 const dictionary = require('../dictionary/dictionary');
+const history = require('../history/history');
 
 let win = null;
 const executor = new Executor({
@@ -111,6 +112,22 @@ function loadDictionary() {
   catch { return {}; }
 }
 
+function historyFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'history.json');
+}
+function loadHistory() {
+  try { return history.parseStore(fs.readFileSync(historyFile(), 'utf8')); }
+  catch { return []; }
+}
+function recordHistory(text, kind) {
+  try {
+    fs.writeFileSync(historyFile(),
+      JSON.stringify(history.addEntry(loadHistory(), text, kind), null, 2), 'utf8');
+  } catch { /* history is a convenience, never block the command */ }
+}
+
 async function runCommand(text) {
   const action = parseCommand(text);
   if (action.type === 'timer' && action.minutes) {
@@ -137,6 +154,7 @@ async function runCommand(text) {
   if (action.type === 'snippet_use') {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
+    recordHistory(found.text, 'typed');
     return executor.execute({ type: 'type_text', text: found.text, raw: action.raw });
   }
   if (action.type === 'macro_save') {
@@ -171,10 +189,23 @@ async function runCommand(text) {
   if (action.type === 'dictionary_list') {
     return { status: 'dictionary_list', action, words: dictionary.listWords(loadDictionary()) };
   }
+  if (action.type === 'history_list') {
+    return { status: 'history_list', action, entries: history.searchHistory(loadHistory(), '') };
+  }
+  if (action.type === 'history_search') {
+    return { status: 'history_search', action,
+      entries: history.searchHistory(loadHistory(), action.query) };
+  }
+  if (action.type === 'history_copy_latest') {
+    const latest = history.latestEntry(loadHistory());
+    if (!latest) return { status: 'unsupported', action, reason: 'history_empty' };
+    return executor.execute({ type: 'clipboard_set', text: latest.text, raw: action.raw });
+  }
   // Personal dictionary fixes spellings in dictated/copied text only —
   // commands themselves are never rewritten.
   if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
     const fixed = dictionary.applyDictionary(action.text, loadDictionary());
+    recordHistory(fixed, action.type === 'clipboard_set' ? 'clipboard' : 'typed');
     return executor.execute({ ...action, text: fixed });
   }
   return executor.execute(action);

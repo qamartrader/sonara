@@ -1,0 +1,41 @@
+'use strict';
+/** Dictation history: recent typed/copied text, local only.
+ * Trending dictation tools keep a searchable history so a lost
+ * dictation can be copied again in one click. Sonara keeps the
+ * last 50 entries in Documents/Sonara/history.json — no cloud.
+ * Pure helpers (no fs) so they are unit-testable; main.js owns file. */
+const MAX_ENTRIES = 50;
+const MAX_TEXT = 2000;
+function cleanEntry(e) {
+  if (!e || typeof e.text !== 'string' || !e.text.trim()) return null;
+  return { text: e.text.trim().slice(0, MAX_TEXT),
+    kind: e.kind === 'clipboard' ? 'clipboard' : 'typed',
+    at: typeof e.at === 'string' ? e.at : null };
+}
+/** Newest first. Consecutive duplicates collapse (re-typing the same
+ * line must not flood history); list is capped at MAX_ENTRIES. */
+function addEntry(entries, text, kind, at) {
+  const entry = cleanEntry({ text, kind, at: at || new Date().toISOString() });
+  const list = (Array.isArray(entries) ? entries : []).map(cleanEntry).filter(Boolean);
+  if (!entry) return list.slice(0, MAX_ENTRIES);
+  if (list[0] && list[0].text === entry.text) return list.slice(0, MAX_ENTRIES);
+  return [entry, ...list].slice(0, MAX_ENTRIES);
+}
+function searchHistory(entries, query) {
+  const q = String(query || '').toLowerCase().trim();
+  const list = (Array.isArray(entries) ? entries : []).map(cleanEntry).filter(Boolean);
+  if (!q) return list;
+  return list.filter((e) => e.text.toLowerCase().includes(q));
+}
+function latestEntry(entries) {
+  const list = (Array.isArray(entries) ? entries : []).map(cleanEntry).filter(Boolean);
+  return list[0] || null;
+}
+function parseStore(json) {
+  try {
+    const data = JSON.parse(json || '[]');
+    if (!Array.isArray(data)) return [];
+    return data.map(cleanEntry).filter(Boolean).slice(0, MAX_ENTRIES);
+  } catch { return []; }
+}
+module.exports = { MAX_ENTRIES, addEntry, searchHistory, latestEntry, parseStore };
