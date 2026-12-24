@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.8.0 — 2026-12-24
+
+Research: trending dictation tools (Handy, OpenWhispr, OpenDictate,
+Voquill) lead with a personal/custom dictionary so names and terms
+are spelled right every time. Sonara gets one, local-only.
+
+- "Dictionary banao qamar: Qamar" saves spoken -> exact written form;
+  "Dictionary mein daalo sonara matlab Sonara" phrasing too;
+  "Dictionary dikhao" lists saved pairs
+- Applied automatically when Sonara types dictated text or puts text
+  on the clipboard; whole words only, longest phrase first, commands
+  themselves are never rewritten
+- Stored locally only in Documents/Sonara/dictionary.json — no cloud,
+  no account; a spelling mentioning risky words never triggers approval
+- Tests: 37 -> 38, all passing
+
 ## v0.7.0 — 2026-12-23
 
 Research: current voice/dictation tools (YazSes, Voquill, Samsara)

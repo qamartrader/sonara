@@ -199,6 +199,22 @@ function parseCommand(input) {
     || text.match(/^(.{1,40}?)\s+(?:macro|routine)\s+(?:chalao|chala do)$/);
   if (macroRun) return { ...base, type: 'macro_run', name: macroRun[1].trim() };
 
+  // 0h) Personal dictionary (v0.8.0): trending dictation tools ship a
+  // custom dictionary so names are spelled right every time.
+  // "Dictionary banao qamar: Qamar" saves spoken -> written;
+  // "Dictionary dikhao" lists pairs. Applied when typing/copying text,
+  // parsed before risky verbs so a spelling can never trigger approval.
+  const dictSave = text.match(/^(?:dictionary|lafz) (?:banao|bana do|add karo|save karo)\s+([^:]{1,40})\s*:\s*(.+)$/)
+    || text.match(/^dictionary mein (?:daalo|add karo)\s+(.{1,40}?)\s+matlab\s+(.+)$/);
+  if (dictSave) {
+    const idx = raw.toLowerCase().lastIndexOf(dictSave[2]);
+    return { ...base, type: 'dictionary_save', spoken: dictSave[1].trim(),
+             written: idx >= 0 ? raw.slice(idx).trim() : dictSave[2].trim() };
+  }
+  if (/^(?:dictionary (?:dikhao|list karo|batao)|meri dictionary|मेरी डिक्शनरी|ڈکشنری دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'dictionary_list' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.

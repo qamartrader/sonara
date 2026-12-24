@@ -136,3 +136,16 @@ Macros sirf tumhare PC par `Documents/Sonara/macros.json` mein rehte
 hain. Risky step (send/delete/buy/pay/shutdown), na-maloom command ya
 macro ke andar macro save/run dono waqt refuse ho jata hai — chain
 approval ko bypass nahi kar sakti. **Esc** baaki chain rok deta hai.
+
+## Personal dictionary (v0.8)
+
+| Command | Kaam |
+| --- | --- |
+| `Dictionary banao qamar: Qamar` | Spoken lafz ki exact spelling save (local file) |
+| `Dictionary mein daalo sonara matlab Sonara` | Save, doosri phrasing |
+| `Dictionary dikhao` | Saved lafz/spelling ki list |
+
+Dictionary sirf tumhare PC par `Documents/Sonara/dictionary.json` mein
+rehti hai. Jab Sonara dictated text type kare ya clipboard par rakhe,
+saved lafz khud sahi spelling mein badal jate hain — sirf poore lafz,
+commands kabhi nahi badalte.

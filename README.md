@@ -12,7 +12,7 @@ Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and En
 ![Tests](https://img.shields.io/badge/tests-34%20passing-brightgreen?style=flat-square)
 ![CI](https://github.com/qamartrader/sonara/actions/workflows/test.yml/badge.svg?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-v0.7.0-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-v0.8.0-orange?style=flat-square)
 
 </div>
 
@@ -31,7 +31,7 @@ first-class commands, not translations.
 
 ---
 
-## ✨ What you can do in v0.7.0
+## ✨ What you can do in v0.8.0
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
@@ -50,6 +50,7 @@ first-class commands, not translations.
 - **PC lock** — “PC lock karo” locks Windows instantly
 - **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
 - **Clipboard** — “Copy karo Assalamualaikum doston”, “Paste karo” / “Chipka do”, “Sab select karo”, “Clipboard mein kya hai”
+- **Personal dictionary** — “Dictionary banao qamar: Qamar” once, then dictated/copied text spells it right every time; stored locally in `Documents/Sonara/dictionary.json`, “Dictionary dikhao” lists pairs, whole words only
 - **Voice macros** — “Macro banao subah: Chrome kholo; awaz barhao; screenshot lo” once, then “Macro subah chalao” runs the whole chain (max 8 steps, stored locally in `Documents/Sonara/macros.json`, “Macros dikhao” lists them; risky or nested steps are refused, Esc stops the chain)
 - **Voice editing** — “Undo karo” / “Wapas lo”, “Redo karo”, “Save karo”, “Akhri lafz mitao”, “Nayi line”, “Naya paragraph” (exact phrases only; real delete/send still asks first)
 - **Voice snippets** — “Snippet banao salaam: Assalam o Alaikum doston” once, then “Snippet salaam likho” types the whole thing; stored locally in `Documents/Sonara/snippets.json`, “Snippets dikhao” lists them
@@ -112,7 +113,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v0.7.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v0.8.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 
@@ -158,6 +159,7 @@ Project layout:
 src/parser/     pure-JS command parser (Hindi / Roman Urdu / Urdu / English)
 src/executor/   Windows actions via PowerShell, approvals + Esc stop
 src/main/       Electron main process, Ctrl+Space bar, approval dialog
+src/dictionary/ local personal-dictionary store (pure helpers)
 src/snippets/   local voice-snippet store (pure helpers)
 src/renderer/   floating command bar UI
 test/           node:test suites

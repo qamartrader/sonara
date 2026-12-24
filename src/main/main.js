@@ -13,6 +13,7 @@ const { Executor } = require('../executor/executor');
 const { upsertSnippet, findSnippet, listSnippets, parseStore } =
   require('../snippets/snippets');
 const macros = require('../macros/macros');
+const dictionary = require('../dictionary/dictionary');
 
 let win = null;
 const executor = new Executor({
@@ -100,6 +101,16 @@ function scheduleNotice(minutes, title, body) {
   return new Date(Date.now() + ms).toISOString();
 }
 
+function dictionaryFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'dictionary.json');
+}
+function loadDictionary() {
+  try { return dictionary.parseStore(fs.readFileSync(dictionaryFile(), 'utf8')); }
+  catch { return {}; }
+}
+
 async function runCommand(text) {
   const action = parseCommand(text);
   if (action.type === 'timer' && action.minutes) {
@@ -150,6 +161,21 @@ async function runCommand(text) {
       results.push(await runCommand(step));
     }
     return { status: 'macro_done', action, name: found.name, results };
+  }
+  if (action.type === 'dictionary_save') {
+    const result = dictionary.upsertWord(loadDictionary(), action.spoken, action.written);
+    if (!result.ok) return { status: 'unsupported', action, reason: result.reason };
+    fs.writeFileSync(dictionaryFile(), JSON.stringify(result.store, null, 2), 'utf8');
+    return { status: 'dictionary_saved', action, spoken: result.spoken, written: result.written };
+  }
+  if (action.type === 'dictionary_list') {
+    return { status: 'dictionary_list', action, words: dictionary.listWords(loadDictionary()) };
+  }
+  // Personal dictionary fixes spellings in dictated/copied text only —
+  // commands themselves are never rewritten.
+  if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
+    const fixed = dictionary.applyDictionary(action.text, loadDictionary());
+    return executor.execute({ ...action, text: fixed });
   }
   return executor.execute(action);
 }

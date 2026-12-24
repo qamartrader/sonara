@@ -234,3 +234,28 @@ test('voice macros save, run and list (v0.7.0)', () => {
   // Real risky commands still ask for approval outside macros.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('personal dictionary save, list and spelling fix (v0.8.0)', () => {
+  const { upsertWord, listWords, applyDictionary, parseStore } =
+    require('../src/dictionary/dictionary');
+  const save = parseCommand('Dictionary banao qamar: Qamar');
+  assert.deepEqual(
+    (({ type, spoken, written }) => ({ type, spoken, written }))(save),
+    { type: 'dictionary_save', spoken: 'qamar', written: 'Qamar' });
+  assert.equal(parseCommand('dictionary mein daalo sonara matlab Sonara').written, 'Sonara');
+  assert.equal(parseCommand('Dictionary dikhao').type, 'dictionary_list');
+  assert.equal(parseCommand('Sonara, dictionary dikhao').type, 'dictionary_list');
+  let store = upsertWord({}, 'Qamar', 'Qamar').store;
+  store = upsertWord(store, 'agent house', 'Agent House').store;
+  store = upsertWord(store, 'agent', 'Agent').store;
+  assert.deepEqual(listWords(store).map((w) => w.spoken),
+    ['agent', 'agent house', 'qamar']);
+  // Whole words only, longest phrase first, exact spelling kept.
+  assert.equal(applyDictionary('qamar ne agent house banaya, qamari nahi', store),
+    'Qamar ne Agent House banaya, qamari nahi');
+  assert.equal(applyDictionary('QAMAR', store), 'QAMAR'.replace('QAMAR', 'Qamar'));
+  assert.deepEqual(parseStore('{" Sonara ":"Sonara","bad":3}'), { sonara: 'Sonara' });
+  assert.deepEqual(parseStore('not json'), {});
+  // Real risky commands still ask for approval outside the dictionary.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});
