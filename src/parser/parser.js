@@ -227,6 +227,20 @@ function parseCommand(input) {
     return { ...base, type: 'history_copy_latest' };
   }
 
+  // 0j) Writing modes (v1.0.0): trending dictation tools format
+  // per context. "Mode professional lagao", "Notes mode lagao",
+  // "Mode band karo" (normal), "Mode dikhao". Mode shapes typed/
+  // copied text only; commands are never rewritten.
+  const modeSet = text.match(/^(?:mode\s+)?(professional|casual|notes?|code|normal|daftar|dostana|chat|email|points|coding)(?:\s+mode)?\s+(?:lagao|laga do|on karo|chalao)$/)
+    || text.match(/^mode\s+(professional|casual|notes?|code|normal)$/);
+  if (modeSet) return { ...base, type: 'mode_set', mode: modeSet[1] };
+  if (/^(?:mode band karo|mode off karo|mode normal karo|मोड बंद करो|موڈ بند کرو)$/.test(text)) {
+    return { ...base, type: 'mode_set', mode: 'normal' };
+  }
+  if (/^(?:mode dikhao|kaunsa mode hai|konsa mode hai|current mode|मोड दिखाओ|موڈ دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'mode_show' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.

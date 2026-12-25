@@ -15,6 +15,7 @@ const { upsertSnippet, findSnippet, listSnippets, parseStore } =
 const macros = require('../macros/macros');
 const dictionary = require('../dictionary/dictionary');
 const history = require('../history/history');
+const modes = require('../modes/modes');
 
 let win = null;
 const executor = new Executor({
@@ -121,6 +122,15 @@ function loadHistory() {
   try { return history.parseStore(fs.readFileSync(historyFile(), 'utf8')); }
   catch { return []; }
 }
+function modeFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'mode.json');
+}
+function loadMode() {
+  try { return modes.parseStore(fs.readFileSync(modeFile(), 'utf8')); }
+  catch { return 'normal'; }
+}
 function recordHistory(text, kind) {
   try {
     fs.writeFileSync(historyFile(),
@@ -154,8 +164,9 @@ async function runCommand(text) {
   if (action.type === 'snippet_use') {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
-    recordHistory(found.text, 'typed');
-    return executor.execute({ type: 'type_text', text: found.text, raw: action.raw });
+    const shaped = modes.applyMode(found.text, loadMode());
+    recordHistory(shaped, 'typed');
+    return executor.execute({ type: 'type_text', text: shaped, raw: action.raw });
   }
   if (action.type === 'macro_save') {
     const result = macros.upsertMacro(loadMacros(), action.name, action.steps, parseCommand);
@@ -201,10 +212,23 @@ async function runCommand(text) {
     if (!latest) return { status: 'unsupported', action, reason: 'history_empty' };
     return executor.execute({ type: 'clipboard_set', text: latest.text, raw: action.raw });
   }
+  if (action.type === 'mode_set') {
+    const mode = modes.normalizeMode(action.mode);
+    if (!mode) return { status: 'unsupported', action, reason: 'mode_unknown' };
+    fs.writeFileSync(modeFile(), JSON.stringify({ mode }, null, 2), 'utf8');
+    return { status: 'mode_set', action, mode };
+  }
+  if (action.type === 'mode_show') {
+    return { status: 'mode_show', action, mode: loadMode(), modes: modes.MODES };
+  }
   // Personal dictionary fixes spellings in dictated/copied text only —
   // commands themselves are never rewritten.
   if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
-    const fixed = dictionary.applyDictionary(action.text, loadDictionary());
+    const mode = loadMode();
+    // Code mode keeps identifiers exact: no dictionary, no formatting.
+    const fixed = modes.applyMode(
+      mode === 'code' ? action.text
+        : dictionary.applyDictionary(action.text, loadDictionary()), mode);
     recordHistory(fixed, action.type === 'clipboard_set' ? 'clipboard' : 'typed');
     return executor.execute({ ...action, text: fixed });
   }

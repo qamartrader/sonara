@@ -283,3 +283,29 @@ test('dictation history list, search, copy latest (v0.9.0)', () => {
   // Real risky commands still ask for approval outside history.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('writing modes set, show and format text (v1.0.0)', () => {
+  const { applyMode, normalizeMode, parseStore } = require('../src/modes/modes');
+  assert.deepEqual(
+    (({ type, mode }) => ({ type, mode }))(parseCommand('Mode professional lagao')),
+    { type: 'mode_set', mode: 'professional' });
+  assert.equal(parseCommand('Notes mode lagao').mode, 'notes');
+  assert.equal(parseCommand('mode code').mode, 'code');
+  assert.equal(parseCommand('Mode band karo').mode, 'normal');
+  assert.equal(parseCommand('Mode dikhao').type, 'mode_show');
+  assert.equal(parseCommand('Sonara, mode casual lagao').mode, 'casual');
+  assert.equal(normalizeMode('daftar'), 'professional');
+  assert.equal(normalizeMode('bogus'), null);
+  assert.equal(applyMode('meeting kal hai. i will come', 'professional'),
+    'Meeting kal hai. I will come.');
+  assert.equal(applyMode('hello   doston , kaise ho', 'casual'),
+    'hello doston, kaise ho');
+  assert.equal(applyMode('doodh lena hai. meeting das baje.', 'notes'),
+    '- doodh lena hai\n- meeting das baje');
+  assert.equal(applyMode('const qamarCount = 1', 'code'), 'const qamarCount = 1');
+  assert.equal(applyMode('  jaisa hai waisa  ', 'normal'), 'jaisa hai waisa');
+  assert.equal(parseStore('{"mode":"notes"}'), 'notes');
+  assert.equal(parseStore('not json'), 'normal');
+  // Real risky commands still ask for approval outside modes.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});

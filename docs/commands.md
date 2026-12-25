@@ -160,3 +160,18 @@ commands kabhi nahi badalte.
 
 Har typed/copied line khud save hoti hai — sirf tumhare PC par
 `Documents/Sonara/history.json` mein, aakhri 50 entries. Cloud nahi.
+
+## Writing modes (v1.0)
+
+| Bolo | Action |
+| --- | --- |
+| `Mode professional lagao` | Sentence case + aakhir mein full stop (email/daftar) |
+| `Mode casual lagao` | Chat style, extra spaces saaf |
+| `Mode notes lagao` | Har jumla bullet point ban jata hai |
+| `Mode code lagao` | Text bilkul exact, dictionary bhi nahi lagti |
+| `Mode band karo` | Normal mode par wapas |
+| `Mode dikhao` | Abhi kaunsa mode chal raha hai |
+
+Mode sirf tumhare PC par `Documents/Sonara/mode.json` mein save hota
+hai aur sirf typed/copied/snippet text ko shape deta hai — commands
+kabhi nahi badalte.

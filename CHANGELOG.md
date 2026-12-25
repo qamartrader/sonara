@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.0.0 — 2026-12-25
+
+Research: trending dictation tools (Trueears, NeuroPen, OpenDictate)
+lead with per-app profiles / writing modes — the same dictation
+formatted differently for email, chat, notes or code. Sonara gets
+local writing modes, no cloud and no LLM.
+
+- "Mode professional lagao": sentence case, standalone i -> I,
+  ending full stop. "Mode casual lagao": tidy chat text.
+  "Mode notes lagao": bullet points. "Mode code lagao": text and
+  identifiers kept exact (dictionary skipped too)
+- "Mode band karo" returns to normal, "Mode dikhao" shows the
+  current mode; choice saved locally in Documents/Sonara/mode.json
+- Modes shape typed, copied and snippet text only — commands
+  themselves are never rewritten; risky commands still ask first
+- Tests: 39 -> 40, all passing
+
 ## v0.9.0 — 2026-12-25
 
 Research: trending dictation tools (dictate, typeless-but-free,
