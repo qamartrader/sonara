@@ -223,6 +223,9 @@ function parseCommand(input) {
   }
   const histSearch = text.match(/^(?:history mein dhoondo|history me dhoondo|history search karo|search history)\s+(.+)$/);
   if (histSearch) return { ...base, type: 'history_search', query: histSearch[1].trim() };
+  if (/^(?:history export karo|history export|export history|इतिहास निर्यात करो|ہسٹری ایکسپورٹ کرو)$/.test(text)) {
+    return { ...base, type: 'history_export' };
+  }
   if (/^(?:pichli dictation copy karo|aakhri dictation copy karo|last dictation copy karo|copy last dictation|पिछली डिक्टेशन कॉपी करो|پچھلی ڈکٹیشن کاپی کرو)$/.test(text)) {
     return { ...base, type: 'history_copy_latest' };
   }

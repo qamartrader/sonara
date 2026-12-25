@@ -9,10 +9,10 @@ Control your Windows PC by voice or text — in **Hindi, Roman Urdu, Urdu and En
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-41%20passing-brightgreen?style=flat-square)
 ![CI](https://github.com/qamartrader/sonara/actions/workflows/test.yml/badge.svg?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-v1.0.0-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-v1.1.0-orange?style=flat-square)
 
 </div>
 
@@ -31,7 +31,7 @@ first-class commands, not translations.
 
 ---
 
-## ✨ What you can do in v1.0.0
+## ✨ What you can do in v1.1.0
 
 - **Apps kholo** — “Chrome kholo”, “Notepad chalao”, “WhatsApp khol do”, “کروم کھولو”
 - **Browse karo** — “Naya tab kholo”, “Search karo Lahore ka mausam”
@@ -50,6 +50,7 @@ first-class commands, not translations.
 - **PC lock** — “PC lock karo” locks Windows instantly
 - **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
 - **Clipboard** — “Copy karo Assalamualaikum doston”, “Paste karo” / “Chipka do”, “Sab select karo”, “Clipboard mein kya hai”
+- **Snippet templates + history export** — put `{date}`, `{time}` or `{day}` inside any snippet and Sonara fills today's values when typing it (“Snippet banao report: Aaj {date} ({day}) ki report”); “History export karo” writes your dictation history to `Documents/Sonara/history-export.md` (Markdown you own, nothing uploaded)
 - **Writing modes** — “Mode professional lagao” (sentence case + full stop), “Mode casual lagao” (chat style), “Mode notes lagao” (bullet points), “Mode code lagao” (identifiers exact, no dictionary/formatting), “Mode band karo”, “Mode dikhao”; saved locally in `Documents/Sonara/mode.json`, shapes typed/copied/snippet text only
 - **Dictation history** — every typed/copied line is kept locally (last 50, `Documents/Sonara/history.json`); “History dikhao” lists it, “History mein dhoondo meeting” searches it, “Pichli dictation copy karo” copies the latest again
 - **Personal dictionary** — “Dictionary banao qamar: Qamar” once, then dictated/copied text spells it right every time; stored locally in `Documents/Sonara/dictionary.json`, “Dictionary dikhao” lists pairs, whole words only
@@ -115,7 +116,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v0.8.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v1.1.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 
@@ -150,7 +151,7 @@ you chose. Check provider pricing before enabling live AI voice.
 
 ```powershell
 npm install
-npm test                 # 34 parser + executor tests
+npm test                 # 41 parser + executor tests
 npm start                # run in development
 npm run pack:win         # build Windows installer into dist/
 ```

@@ -161,6 +161,16 @@ commands kabhi nahi badalte.
 Har typed/copied line khud save hoti hai — sirf tumhare PC par
 `Documents/Sonara/history.json` mein, aakhri 50 entries. Cloud nahi.
 
+## Snippet templates + history export (v1.1)
+
+| Command | Kya hoga |
+| --- | --- |
+| `Snippet banao report: Aaj {date} ({day}) ki report, {time}` | Template snippet save |
+| `Snippet report likho` | {date}/{time}/{day} aaj ki values se bhar kar type |
+| `History export karo` | History `Documents/Sonara/history-export.md` mein save |
+
+Unknown placeholder (masalan `{naam}`) jaisa likha hai waisa hi rehta hai.
+
 ## Writing modes (v1.0)
 
 | Bolo | Action |

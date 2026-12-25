@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.1.0 — 2026-12-26
+
+Research: trending dictation tools (VoxScribe, VoxiType, dictate)
+lead with fill-in templates and history export (Markdown/JSON/CSV)
+so repeated text and past dictation stay useful. Sonara gets both,
+local-only.
+
+- Snippet templates: {date}, {time} and {day} inside a snippet are
+  filled with the current local values when it is typed; unknown
+  placeholders are left exactly as written
+- "History export karo" / "export history" writes the dictation
+  history (newest first, kind + time) to
+  Documents/Sonara/history-export.md — a file the user owns,
+  nothing uploaded
+- Tests: 40 -> 41, all passing
+
 ## v1.0.0 — 2026-12-25
 
 Research: trending dictation tools (Trueears, NeuroPen, OpenDictate)

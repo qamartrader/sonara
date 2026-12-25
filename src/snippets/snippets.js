@@ -31,4 +31,21 @@ function parseStore(json) {
     return clean;
   } catch { return {}; }
 }
-module.exports = { normalizeName, upsertSnippet, findSnippet, listSnippets, parseStore };
+/** Fill-in templates (v1.1.0): trending dictation tools ship
+ * templates with placeholders. {date} {time} {day} in a snippet are
+ * filled with the current local values when it is typed; unknown
+ * placeholders are left exactly as written. */
+function expandTemplate(text, now) {
+  const d = now instanceof Date ? now : new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const values = {
+    date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    day: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday',
+      'Friday', 'Saturday'][d.getDay()],
+  };
+  return String(text || '').replace(/\{(date|time|day)\}/gi,
+    (m, key) => values[key.toLowerCase()]);
+}
+module.exports = { normalizeName, upsertSnippet, findSnippet, listSnippets,
+  parseStore, expandTemplate };

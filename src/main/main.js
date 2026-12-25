@@ -10,7 +10,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { parseCommand } = require('../parser/parser');
 const { Executor } = require('../executor/executor');
-const { upsertSnippet, findSnippet, listSnippets, parseStore } =
+const { upsertSnippet, findSnippet, listSnippets, parseStore, expandTemplate } =
   require('../snippets/snippets');
 const macros = require('../macros/macros');
 const dictionary = require('../dictionary/dictionary');
@@ -164,7 +164,7 @@ async function runCommand(text) {
   if (action.type === 'snippet_use') {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
-    const shaped = modes.applyMode(found.text, loadMode());
+    const shaped = modes.applyMode(expandTemplate(found.text), loadMode());
     recordHistory(shaped, 'typed');
     return executor.execute({ type: 'type_text', text: shaped, raw: action.raw });
   }
@@ -211,6 +211,14 @@ async function runCommand(text) {
     const latest = history.latestEntry(loadHistory());
     if (!latest) return { status: 'unsupported', action, reason: 'history_empty' };
     return executor.execute({ type: 'clipboard_set', text: latest.text, raw: action.raw });
+  }
+  if (action.type === 'history_export') {
+    const entries = loadHistory();
+    const file = path.join(app.getPath('documents'), 'Sonara',
+      'history-export.md');
+    fs.writeFileSync(file, history.formatExport(entries), 'utf8');
+    return { status: 'history_exported', action, file,
+      count: entries.length };
   }
   if (action.type === 'mode_set') {
     const mode = modes.normalizeMode(action.mode);

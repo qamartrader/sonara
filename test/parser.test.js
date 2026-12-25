@@ -309,3 +309,28 @@ test('writing modes set, show and format text (v1.0.0)', () => {
   // Real risky commands still ask for approval outside modes.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('snippet templates and history export (v1.1.0)', () => {
+  const { expandTemplate } = require('../src/snippets/snippets');
+  const { formatExport } = require('../src/history/history');
+  const when = new Date(2026, 11, 26, 9, 5); // Sat 26 Dec 2026, 09:05 local
+  assert.equal(
+    expandTemplate('Meeting {date} ko {time} baje, {day}. {naam} rehne do', when),
+    'Meeting 2026-12-26 ko 09:05 baje, Saturday. {naam} rehne do');
+  assert.equal(expandTemplate('{DATE} {Time}', when), '2026-12-26 09:05');
+  assert.equal(parseCommand('History export karo').type, 'history_export');
+  assert.equal(parseCommand('Sonara, history export karo').type, 'history_export');
+  assert.equal(parseCommand('export history').type, 'history_export');
+  const md = formatExport([
+    { text: 'meeting kal hai', kind: 'typed', at: '2026-12-26T00:00:00Z' },
+    { text: 'Assalam o Alaikum', kind: 'clipboard', at: null },
+    { bad: 1 },
+  ], '2026-12-26T00:00:00Z');
+  assert.match(md, /# Sonara dictation history/);
+  assert.match(md, /Entries: 2/);
+  assert.match(md, /- \[typed\] 2026-12-26T00:00:00Z — meeting kal hai/);
+  assert.match(md, /- \[clipboard\] — Assalam o Alaikum/);
+  assert.match(formatExport([], '2026-12-26T00:00:00Z'), /Entries: 0/);
+  // Real risky commands still ask for approval outside templates/export.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});

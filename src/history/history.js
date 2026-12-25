@@ -38,4 +38,19 @@ function parseStore(json) {
     return data.map(cleanEntry).filter(Boolean).slice(0, MAX_ENTRIES);
   } catch { return []; }
 }
-module.exports = { MAX_ENTRIES, addEntry, searchHistory, latestEntry, parseStore };
+/** History export (v1.1.0): trending dictation tools export history
+ * (Markdown/JSON/CSV). Sonara writes one readable Markdown file the
+ * user owns; newest first, kind and time kept, nothing uploaded. */
+function formatExport(entries, exportedAt) {
+  const list = (Array.isArray(entries) ? entries : [])
+    .map(cleanEntry).filter(Boolean);
+  const lines = ['# Sonara dictation history', '',
+    `Exported: ${exportedAt || new Date().toISOString()}`,
+    `Entries: ${list.length}`, ''];
+  for (const e of list) {
+    lines.push(`- [${e.kind}]${e.at ? ` ${e.at}` : ''} — ${e.text}`);
+  }
+  return lines.join('\n') + '\n';
+}
+module.exports = { MAX_ENTRIES, addEntry, searchHistory, latestEntry,
+  parseStore, formatExport };
