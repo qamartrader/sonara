@@ -185,3 +185,17 @@ Unknown placeholder (masalan `{naam}`) jaisa likha hai waisa hi rehta hai.
 Mode sirf tumhare PC par `Documents/Sonara/mode.json` mein save hota
 hai aur sirf typed/copied/snippet text ko shape deta hai — commands
 kabhi nahi badalte.
+
+## Dictation polish + stats (v1.2)
+
+| Bolo | Action |
+| --- | --- |
+| `Polish band karo` | Filler cleanup off |
+| `Polish on karo` | Filler cleanup on (default) |
+| `Polish dikhao` | Polish on hai ya off |
+| `Stats dikhao` | Entries, words, typed/clipboard, typing minutes saved |
+
+Polish sirf typed/copied/snippet text se filler lafz (um, you know,
+matlab ke, hmm) aur dohre lafz saaf karta hai — commands kabhi nahi
+badalte, code mode bilkul exact rehta hai. Stats sirf tumhari local
+history se bante hain, kuch upload nahi hota.

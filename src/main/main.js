@@ -16,6 +16,7 @@ const macros = require('../macros/macros');
 const dictionary = require('../dictionary/dictionary');
 const history = require('../history/history');
 const modes = require('../modes/modes');
+const polish = require('../polish/polish');
 
 let win = null;
 const executor = new Executor({
@@ -131,6 +132,18 @@ function loadMode() {
   try { return modes.parseStore(fs.readFileSync(modeFile(), 'utf8')); }
   catch { return 'normal'; }
 }
+function polishFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'polish.json');
+}
+function loadPolish() {
+  try { return polish.parseStore(fs.readFileSync(polishFile(), 'utf8')); }
+  catch { return true; }
+}
+function maybePolish(text, mode) {
+  return mode !== 'code' && loadPolish() ? polish.polishText(text) : text;
+}
 function recordHistory(text, kind) {
   try {
     fs.writeFileSync(historyFile(),
@@ -164,7 +177,8 @@ async function runCommand(text) {
   if (action.type === 'snippet_use') {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
-    const shaped = modes.applyMode(expandTemplate(found.text), loadMode());
+    const mode = loadMode();
+    const shaped = modes.applyMode(maybePolish(expandTemplate(found.text), mode), mode);
     recordHistory(shaped, 'typed');
     return executor.execute({ type: 'type_text', text: shaped, raw: action.raw });
   }
@@ -229,14 +243,25 @@ async function runCommand(text) {
   if (action.type === 'mode_show') {
     return { status: 'mode_show', action, mode: loadMode(), modes: modes.MODES };
   }
+  if (action.type === 'polish_set') {
+    fs.writeFileSync(polishFile(),
+      JSON.stringify({ polish: action.polish }, null, 2), 'utf8');
+    return { status: 'polish_set', action, polish: action.polish };
+  }
+  if (action.type === 'polish_show') {
+    return { status: 'polish_show', action, polish: loadPolish() };
+  }
+  if (action.type === 'stats_show') {
+    return { status: 'stats', action, stats: history.stats(loadHistory()) };
+  }
   // Personal dictionary fixes spellings in dictated/copied text only —
   // commands themselves are never rewritten.
   if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
     const mode = loadMode();
     // Code mode keeps identifiers exact: no dictionary, no formatting.
-    const fixed = modes.applyMode(
+    const fixed = modes.applyMode(maybePolish(
       mode === 'code' ? action.text
-        : dictionary.applyDictionary(action.text, loadDictionary()), mode);
+        : dictionary.applyDictionary(action.text, loadDictionary()), mode), mode);
     recordHistory(fixed, action.type === 'clipboard_set' ? 'clipboard' : 'typed');
     return executor.execute({ ...action, text: fixed });
   }

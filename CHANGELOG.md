@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.0 — 2026-12-29
+
+Research: trending dictation tools (OpenDictate, SayIt, VoiceDeck,
+Amical) lead with AI cleanup of filler words and usage stats.
+Sonara does the safe part locally — no cloud, no LLM, no key.
+
+- Dictation polish: filler words/phrases (um, uh, hmm, you know,
+  i mean, matlab ke, yaani ke, Hindi/Urdu fillers) and stuttered
+  repeated words are removed from typed/copied/snippet text only;
+  commands are never rewritten and code mode stays exact.
+  "Polish band karo" turns it off, "Polish on karo" back on,
+  "Polish dikhao" shows the state (Documents/Sonara/polish.json,
+  on by default)
+- "Stats dikhao" / "Kitna likha hai": entries, words, characters,
+  typed vs clipboard, longest line and typing minutes saved
+  (40 wpm estimate), computed from local history only
+- Tests: 41 -> 42, all passing
+
 ## v1.1.0 — 2026-12-26
 
 Research: trending dictation tools (VoxScribe, VoxiType, dictate)

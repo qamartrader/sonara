@@ -52,5 +52,22 @@ function formatExport(entries, exportedAt) {
   }
   return lines.join('\n') + '\n';
 }
+/** Dictation stats (v1.2.0): trending dictation tools show usage
+ * stats (words dictated, time saved). Computed from the local
+ * history only; typing estimate is 40 words per minute. */
+function stats(entries) {
+  const list = (Array.isArray(entries) ? entries : [])
+    .map(cleanEntry).filter(Boolean);
+  let words = 0, characters = 0, typed = 0, clipboard = 0, longest = 0;
+  for (const e of list) {
+    const w = e.text.split(/\s+/).filter(Boolean).length;
+    words += w; characters += e.text.length;
+    if (e.kind === 'clipboard') clipboard++; else typed++;
+    if (w > longest) longest = w;
+  }
+  return { entries: list.length, words, characters, typed, clipboard,
+    longestWords: longest,
+    typingMinutesSaved: Math.round(words / 40 * 10) / 10 };
+}
 module.exports = { MAX_ENTRIES, addEntry, searchHistory, latestEntry,
-  parseStore, formatExport };
+  parseStore, formatExport, stats };

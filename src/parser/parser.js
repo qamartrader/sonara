@@ -244,6 +244,23 @@ function parseCommand(input) {
     return { ...base, type: 'mode_show' };
   }
 
+  // 0k) Dictation polish + stats (v1.2.0): trending dictation tools
+  // lead with AI filler cleanup and usage stats. Sonara cleans filler
+  // words locally (typed/copied/snippet text only, never commands,
+  // never code mode) and counts stats from local history.
+  if (/^(?:polish on karo|polish lagao|polish chalu karo|polish on|पॉलिश चालू करो|پالش آن کرو)$/.test(text)) {
+    return { ...base, type: 'polish_set', polish: true };
+  }
+  if (/^(?:polish band karo|polish off karo|polish hatao|polish off|पॉलिश बंद करो|پالش بند کرو)$/.test(text)) {
+    return { ...base, type: 'polish_set', polish: false };
+  }
+  if (/^(?:polish dikhao|polish on hai|polish status|पॉलिश दिखाओ|پالش دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'polish_show' };
+  }
+  if (/^(?:stats dikhao|meray stats|mere stats|kitna likha hai|dictation stats|show stats|आँकड़े दिखाओ|اعداد دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'stats_show' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.

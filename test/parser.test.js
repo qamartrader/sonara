@@ -334,3 +334,36 @@ test('snippet templates and history export (v1.1.0)', () => {
   // Real risky commands still ask for approval outside templates/export.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('dictation polish and stats (v1.2.0)', () => {
+  const { polishText, parseStore: polishStore } = require('../src/polish/polish');
+  const { stats } = require('../src/history/history');
+  assert.deepEqual(
+    (({ type, polish }) => ({ type, polish }))(parseCommand('Polish band karo')),
+    { type: 'polish_set', polish: false });
+  assert.equal(parseCommand('polish on karo').polish, true);
+  assert.equal(parseCommand('Polish dikhao').type, 'polish_show');
+  assert.equal(parseCommand('Stats dikhao').type, 'stats_show');
+  assert.equal(parseCommand('Sonara, stats dikhao').type, 'stats_show');
+  assert.equal(polishText('Um, meeting kal hai, you know, das baje.'),
+    'meeting kal hai, das baje.');
+  assert.equal(polishText('the the report report tayyar hai'),
+    'the report tayyar hai');
+  assert.equal(polishText('hmm matlab ke kaam ho gaya'), 'kaam ho gaya');
+  assert.equal(polishText('Assalam o Alaikum doston'),
+    'Assalam o Alaikum doston');
+  assert.equal(polishText('umbrella uhde mein hai'), 'umbrella uhde mein hai');
+  assert.equal(polishStore('{}'), true);
+  assert.equal(polishStore('{"polish":false}'), false);
+  assert.equal(polishStore('not json'), true);
+  const st = stats([
+    { text: 'meeting kal das baje hai', kind: 'typed' },
+    { text: 'Assalam o Alaikum', kind: 'clipboard' },
+    { bad: 1 },
+  ]);
+  assert.deepEqual(st, { entries: 2, words: 8, characters: 41, typed: 1,
+    clipboard: 1, longestWords: 5, typingMinutesSaved: 0.2 });
+  assert.equal(stats([]).words, 0);
+  // Real risky commands still ask for approval outside polish/stats.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});
