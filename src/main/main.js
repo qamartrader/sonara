@@ -17,6 +17,7 @@ const dictionary = require('../dictionary/dictionary');
 const history = require('../history/history');
 const modes = require('../modes/modes');
 const polish = require('../polish/polish');
+const numbers = require('../numbers/numbers');
 
 let win = null;
 const executor = new Executor({
@@ -144,6 +145,18 @@ function loadPolish() {
 function maybePolish(text, mode) {
   return mode !== 'code' && loadPolish() ? polish.polishText(text) : text;
 }
+function numbersFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'numbers.json');
+}
+function loadNumbers() {
+  try { return numbers.parseStore(fs.readFileSync(numbersFile(), 'utf8')); }
+  catch { return true; }
+}
+function maybeNumbers(text, mode) {
+  return mode !== 'code' && loadNumbers() ? numbers.formatNumbers(text) : text;
+}
 function recordHistory(text, kind) {
   try {
     fs.writeFileSync(historyFile(),
@@ -178,7 +191,7 @@ async function runCommand(text) {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
     const mode = loadMode();
-    const shaped = modes.applyMode(maybePolish(expandTemplate(found.text), mode), mode);
+    const shaped = modes.applyMode(maybeNumbers(maybePolish(expandTemplate(found.text), mode), mode), mode);
     recordHistory(shaped, 'typed');
     return executor.execute({ type: 'type_text', text: shaped, raw: action.raw });
   }
@@ -251,6 +264,14 @@ async function runCommand(text) {
   if (action.type === 'polish_show') {
     return { status: 'polish_show', action, polish: loadPolish() };
   }
+  if (action.type === 'numbers_set') {
+    fs.writeFileSync(numbersFile(),
+      JSON.stringify({ numbers: action.numbers }, null, 2), 'utf8');
+    return { status: 'numbers_set', action, numbers: action.numbers };
+  }
+  if (action.type === 'numbers_show') {
+    return { status: 'numbers_show', action, numbers: loadNumbers() };
+  }
   if (action.type === 'stats_show') {
     return { status: 'stats', action, stats: history.stats(loadHistory()) };
   }
@@ -259,9 +280,9 @@ async function runCommand(text) {
   if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
     const mode = loadMode();
     // Code mode keeps identifiers exact: no dictionary, no formatting.
-    const fixed = modes.applyMode(maybePolish(
+    const fixed = modes.applyMode(maybeNumbers(maybePolish(
       mode === 'code' ? action.text
-        : dictionary.applyDictionary(action.text, loadDictionary()), mode), mode);
+        : dictionary.applyDictionary(action.text, loadDictionary()), mode), mode), mode);
     recordHistory(fixed, action.type === 'clipboard_set' ? 'clipboard' : 'typed');
     return executor.execute({ ...action, text: fixed });
   }
