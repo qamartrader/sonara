@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.3.0 — 2026-12-31
+
+Research: trending dictation tools (Handy, OpenWhispr, Psyflow) write
+numbers the way you would type them. Sonara does it locally with
+plain rules — no cloud, no LLM, no key.
+
+- Smart numbers: spoken numbers in typed/copied/snippet text become
+  digits in Hindi, Roman Urdu, Urdu and English ("panch sau rupay"
+  -> "500 rupay", "twenty five percent" -> "25%", "do lakh pachaas
+  hazaar" -> "250000", "do point paanch kilo" -> "2.5 kilo", "dedh
+  ghanta" -> "1.5 ghanta"); Devanagari/Urdu digits normalize too.
+  A lone small number only converts before a unit, so "ek banda"
+  stays words; commands are never rewritten and code mode is exact.
+  "Numbers band karo" turns it off, "Numbers on karo" back on,
+  "Numbers dikhao" shows the state (Documents/Sonara/numbers.json,
+  on by default)
+- Tests: 42 -> 43, all passing
+
 ## v1.2.0 — 2026-12-29
 
 Research: trending dictation tools (OpenDictate, SayIt, VoiceDeck,
