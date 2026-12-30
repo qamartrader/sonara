@@ -261,6 +261,19 @@ function parseCommand(input) {
     return { ...base, type: 'stats_show' };
   }
 
+  // 0l) Smart numbers (v1.3.0): trending dictation tools write spoken
+  // numbers as digits. Sonara does it locally in all four languages
+  // (typed/copied/snippet text only, never commands, never code mode).
+  if (/^(?:numbers on karo|number on karo|ank on karo|numbers on|नंबर चालू करो|نمبر آن کرو)$/.test(text)) {
+    return { ...base, type: 'numbers_set', numbers: true };
+  }
+  if (/^(?:numbers band karo|number band karo|ank band karo|numbers off karo|numbers off|नंबर बंद करो|نمبر بند کرو)$/.test(text)) {
+    return { ...base, type: 'numbers_set', numbers: false };
+  }
+  if (/^(?:numbers dikhao|number dikhao|numbers status|नंबर दिखाओ|نمبر دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'numbers_show' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.
