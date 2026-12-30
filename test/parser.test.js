@@ -367,3 +367,38 @@ test('dictation polish and stats (v1.2.0)', () => {
   // Real risky commands still ask for approval outside polish/stats.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('smart numbers (v1.3.0)', () => {
+  const { formatNumbers, parseStore: numbersStore } =
+    require('../src/numbers/numbers');
+  assert.deepEqual(
+    (({ type, numbers }) => ({ type, numbers }))(parseCommand('Numbers band karo')),
+    { type: 'numbers_set', numbers: false });
+  assert.equal(parseCommand('numbers on karo').numbers, true);
+  assert.equal(parseCommand('Numbers dikhao').type, 'numbers_show');
+  assert.equal(parseCommand('Sonara, numbers dikhao').type, 'numbers_show');
+  // Spoken numbers become digits in all four languages.
+  assert.equal(formatNumbers('panch sau rupay bhej do'), '500 rupay bhej do');
+  assert.equal(formatNumbers('meeting das minute mein hai'),
+    'meeting 10 minute mein hai');
+  assert.equal(formatNumbers('twenty five percent discount'),
+    '25% discount');
+  assert.equal(formatNumbers('do lakh pachaas hazaar ka budget'),
+    '250000 ka budget');
+  assert.equal(formatNumbers('one hundred and five pages'), '105 pages');
+  assert.equal(formatNumbers('do point paanch kilo'), '2.5 kilo');
+  assert.equal(formatNumbers('dedh ghanta laga'), '1.5 ghanta laga');
+  assert.equal(formatNumbers('पांच सौ रुपये'), '500 रुपये');
+  assert.equal(formatNumbers('پانچ سو روپے'), '500 روپے');
+  assert.equal(formatNumbers('१२३ aur ۴۵۶'), '123 aur 456');
+  // Words that are not amounts stay words.
+  assert.equal(formatNumbers('ek banda aaya tha'), 'ek banda aaya tha');
+  assert.equal(formatNumbers('Assalam o Alaikum doston'),
+    'Assalam o Alaikum doston');
+  assert.equal(formatNumbers('hazaar lakh galat hai'), 'hazaar lakh galat hai');
+  assert.equal(numbersStore('{}'), true);
+  assert.equal(numbersStore('{"numbers":false}'), false);
+  assert.equal(numbersStore('not json'), true);
+  // Real risky commands still ask for approval outside numbers.
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});
