@@ -199,3 +199,17 @@ Polish sirf typed/copied/snippet text se filler lafz (um, you know,
 matlab ke, hmm) aur dohre lafz saaf karta hai — commands kabhi nahi
 badalte, code mode bilkul exact rehta hai. Stats sirf tumhari local
 history se bante hain, kuch upload nahi hota.
+## Smart numbers (v1.3)
+
+| Bolo | Action |
+| --- | --- |
+| `Numbers band karo` | Spoken numbers digits mein nahi badlenge |
+| `Numbers on karo` | Smart numbers on (default) |
+| `Numbers dikhao` | Numbers on hain ya off |
+
+Typed/copied/snippet text mein bole hue numbers digits ban jate hain,
+chaaron zabanon mein: "panch sau rupay" → "500 rupay", "twenty five
+percent" → "25%", "do lakh pachaas hazaar" → "250000", "dedh ghanta"
+→ "1.5 ghanta". Akela chhota number sirf unit se pehle badalta hai,
+is liye "ek banda" lafz hi rehta hai. Commands kabhi nahi badalte,
+code mode bilkul exact rehta hai.
