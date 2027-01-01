@@ -274,6 +274,19 @@ function parseCommand(input) {
     return { ...base, type: 'numbers_show' };
   }
 
+  // 0m) Spoken punctuation (v1.4.0): trending dictation tools turn
+  // spoken marks into real punctuation. Sonara does it locally in
+  // all four languages (typed/copied/snippet text only).
+  if (/^(?:punctuation on karo|punctuation lagao|punctuation on|विराम चिह्न चालू करो|رموز اوقاف آن کرو)$/.test(text)) {
+    return { ...base, type: 'punctuation_set', punctuation: true };
+  }
+  if (/^(?:punctuation band karo|punctuation off karo|punctuation off|विराम चिह्न बंद करो|رموز اوقاف بند کرو)$/.test(text)) {
+    return { ...base, type: 'punctuation_set', punctuation: false };
+  }
+  if (/^(?:punctuation dikhao|punctuation status|विराम चिह्न दिखाओ|رموز اوقاف دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'punctuation_show' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.
