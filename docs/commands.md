@@ -213,3 +213,17 @@ percent" → "25%", "do lakh pachaas hazaar" → "250000", "dedh ghanta"
 → "1.5 ghanta". Akela chhota number sirf unit se pehle badalta hai,
 is liye "ek banda" lafz hi rehta hai. Commands kabhi nahi badalte,
 code mode bilkul exact rehta hai.
+
+## Spoken punctuation (v1.4)
+
+| Bolo | Action |
+| --- | --- |
+| `Punctuation band karo` | Bole hue nishaan alamat nahi banenge |
+| `Punctuation on karo` | Spoken punctuation on (default) |
+| `Punctuation dikhao` | Punctuation on hai ya off |
+
+Typed/copied/snippet text mein bole hue nishaan asal alamat ban jate
+hain, chaaron zabanon mein: "kal aao ga full stop" → "kal aao ga.",
+"theek hai sawaliya nishan" → "theek hai?", comma/koma, colon,
+bracket kholo/band karo aur "nayi line" bhi. Commands kabhi nahi
+badalte, code mode bilkul exact rehta hai.
