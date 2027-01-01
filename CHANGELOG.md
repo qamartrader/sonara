@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.4.0 — 2027-01-01
+
+Research: trending dictation tools (notype, VoiceFlow, opentypeless)
+turn spoken marks into real punctuation. Sonara does it locally
+with plain rules — no cloud, no LLM, no key.
+
+- Spoken punctuation: in typed/copied/snippet text, spoken marks
+  become real punctuation in Hindi, Roman Urdu, Urdu and English
+  ("kal aao ga full stop" -> "kal aao ga.", "theek hai sawaliya
+  nishan" -> "theek hai?", comma/koma, colon, semicolon, brackets,
+  "nayi line" / "naya paragraph"); spacing is tidied automatically.
+  Commands are never rewritten and code mode stays exact.
+  "Punctuation band karo" turns it off, "Punctuation on karo" back
+  on, "Punctuation dikhao" shows the state
+  (Documents/Sonara/punctuation.json, on by default)
+- Bug fix: smart numbers now understand "nawasi" (89) and
+  "navve"/"navay"/"nabbe" (90) and the -ve spellings up to 99
+  ("nawasi rupay" -> "89 rupay", "navve feesad" -> "90%")
+- Tests: 43 -> 44, all passing
+
 ## v1.3.0 — 2026-12-31
 
 Research: trending dictation tools (Handy, OpenWhispr, Psyflow) write
