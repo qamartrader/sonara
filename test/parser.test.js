@@ -402,3 +402,33 @@ test('smart numbers (v1.3.0)', () => {
   // Real risky commands still ask for approval outside numbers.
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('spoken punctuation + nawasi/navve fix (v1.4.0)', () => {
+  const { formatPunctuation, parseStore: punctStore } =
+    require('../src/punctuation/punctuation');
+  const { formatNumbers } = require('../src/numbers/numbers');
+  assert.deepEqual(
+    (({ type, punctuation }) => ({ type, punctuation }))(
+      parseCommand('Punctuation band karo')),
+    { type: 'punctuation_set', punctuation: false });
+  assert.equal(parseCommand('punctuation on karo').punctuation, true);
+  assert.equal(parseCommand('Punctuation dikhao').type, 'punctuation_show');
+  assert.equal(formatPunctuation('kal aao ga full stop theek hai sawaliya nishan'),
+    'kal aao ga. theek hai?');
+  assert.equal(formatPunctuation('pehli baat comma dusri baat'),
+    'pehli baat, dusri baat');
+  assert.equal(formatPunctuation('wah kya baat hai exclamation mark'),
+    'wah kya baat hai!');
+  assert.equal(formatPunctuation('ek line nayi line dusri line'),
+    'ek line\ndusri line');
+  assert.equal(formatPunctuation('यह ठीक है पूर्ण विराम'), 'यह ठीक है.');
+  assert.equal(formatPunctuation('یہ ٹھیک ہے سوالیہ نشان'), 'یہ ٹھیک ہے?');
+  assert.equal(formatPunctuation('periodic table parho'), 'periodic table parho');
+  assert.equal(punctStore('{}'), true);
+  assert.equal(punctStore('{"punctuation":false}'), false);
+  // nawasi/navve bug: spoken 89/90 spellings become digits.
+  assert.equal(formatNumbers('nawasi rupay bhej do'), '89 rupay bhej do');
+  assert.equal(formatNumbers('navve feesad kaam ho gaya'), '90% kaam ho gaya');
+  assert.equal(formatNumbers('ninyanve minute lage'), '99 minute lage');
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});
