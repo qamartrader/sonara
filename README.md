@@ -50,6 +50,7 @@ first-class commands, not translations.
 - **PC lock** — “PC lock karo” locks Windows instantly
 - **Command history** — ↑ / ↓ recalls earlier commands this session (memory only, nothing stored)
 - **Clipboard** — “Copy karo Assalamualaikum doston”, “Paste karo” / “Chipka do”, “Sab select karo”, “Clipboard mein kya hai”
+- **Smart contacts** — spoken email and website addresses are written as real addresses in typed/copied/snippet text, in all four languages: "qamar at gmail dot com" → "qamar@gmail.com", "github dot com slash qamartrader" → "github.com/qamartrader" ("Email band karo" turns it off; ordinary sentences with "at"/"dot", commands and code mode stay exact)
 - **Spoken punctuation** — say the mark, get the mark, in all four languages: "kal aao ga full stop" → "kal aao ga.", "theek hai sawaliya nishan" → "theek hai?", comma, colon, brackets and "nayi line" too ("Punctuation band karo" turns it off; commands and code mode stay exact)
 - **Smart numbers** — spoken numbers are written as digits in typed/copied/snippet text, in all four languages: "panch sau rupay" → "500 rupay", "twenty five percent" → "25%", "do lakh pachaas hazaar" → "250000", "dedh ghanta" → "1.5 ghanta" ("Numbers band karo" turns it off, "Numbers dikhao" shows the state; commands and code mode stay exact, and "ek banda" stays words)
 - **Dictation polish + stats** — filler words (“um”, “you know”, “matlab ke”, “hmm”) and stuttered repeats are cleaned from typed/copied/snippet text locally, no cloud and no LLM (“Polish band karo” turns it off, “Polish dikhao” shows the state; code mode stays exact); “Stats dikhao” counts your local dictation — entries, words, typed vs clipboard, longest line and typing minutes saved
@@ -119,7 +120,7 @@ npm test
 
 | Option | Access | Notes |
 | --- | --- | --- |
-| **Local commands** | `Free · No key` | Everything in v1.4.0. Works offline. |
+| **Local commands** | `Free · No key` | Everything in v1.5.0. Works offline. |
 | Gemini (planned) | Limited free tier | For free-form “samajh kar karo” requests |
 | OpenRouter (planned) | Selected `:free` models | Pick a model with tool support |
 

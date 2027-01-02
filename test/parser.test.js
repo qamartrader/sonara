@@ -432,3 +432,30 @@ test('spoken punctuation + nawasi/navve fix (v1.4.0)', () => {
   assert.equal(formatNumbers('ninyanve minute lage'), '99 minute lage');
   assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
 });
+
+test('smart contacts spoken email/website (v1.5.0)', () => {
+  const { formatContacts, parseStore: contactsStore } =
+    require('../src/contacts/contacts');
+  assert.deepEqual(
+    (({ type, contacts }) => ({ type, contacts }))(
+      parseCommand('Email band karo')),
+    { type: 'contacts_set', contacts: false });
+  assert.equal(parseCommand('email format on karo').contacts, true);
+  assert.equal(parseCommand('Email dikhao').type, 'contacts_show');
+  assert.equal(formatContacts('mera email qamar at gmail dot com hai'),
+    'mera email qamar@gmail.com hai');
+  assert.equal(
+    formatContacts('qamar underscore trader at the rate gmail dot com par bhejo'),
+    'qamar_trader@gmail.com par bhejo');
+  assert.equal(formatContacts('github dot com slash qamartrader kholo'),
+    'github.com/qamartrader kholo');
+  assert.equal(formatContacts('www dot example dot pk dekho'),
+    'www.example.pk dekho');
+  assert.equal(formatContacts('kal at five baje milna hai'),
+    'kal at five baje milna hai');
+  assert.equal(formatContacts('dot dot dot soch raha hoon'),
+    'dot dot dot soch raha hoon');
+  assert.equal(contactsStore('{}'), true);
+  assert.equal(contactsStore('{"contacts":false}'), false);
+  assert.equal(parseCommand('ye file delete karo').requiresApproval, true);
+});

@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.5.0 — 2027-01-03
+
+Research: trending dictation tools (VoxScribe, OpenDictate, Amical)
+lead with smart formatting that writes text the way you would type
+it. Sonara does the contact part locally with plain rules — no
+cloud, no LLM, no key.
+
+- Smart contacts: in typed/copied/snippet text, spoken email and
+  website addresses become real addresses in Hindi, Roman Urdu,
+  Urdu and English ("qamar at gmail dot com" -> "qamar@gmail.com",
+  "qamar underscore trader at the rate gmail dot com" ->
+  "qamar_trader@gmail.com", "github dot com slash qamartrader" ->
+  "github.com/qamartrader"). Only a spoken dot before a known
+  ending (com, pk, org, ...) triggers it, so ordinary sentences
+  containing "at" or "dot" stay untouched. Commands are never
+  rewritten and code mode stays exact. "Email band karo" turns it
+  off, "Email on karo" back on, "Email dikhao" shows the state
+  (Documents/Sonara/contacts.json, on by default)
+- Tests: 44 -> 45, all passing
+
 ## v1.4.0 — 2027-01-01
 
 Research: trending dictation tools (notype, VoiceFlow, opentypeless)

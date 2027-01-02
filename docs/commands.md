@@ -214,6 +214,20 @@ percent" → "25%", "do lakh pachaas hazaar" → "250000", "dedh ghanta"
 is liye "ek banda" lafz hi rehta hai. Commands kabhi nahi badalte,
 code mode bilkul exact rehta hai.
 
+## Smart contacts (v1.5)
+
+| Bolo | Action |
+| --- | --- |
+| `Email band karo` | Bole hue email/website pate asal pate nahi banenge |
+| `Email on karo` | Smart contacts on (default) |
+| `Email dikhao` | Smart contacts on hai ya off |
+
+Typed/copied/snippet text mein bole hue pate asal pate ban jate hain,
+chaaron zabanon mein: "qamar at gmail dot com" → "qamar@gmail.com",
+"github dot com slash qamartrader" → "github.com/qamartrader".
+Sirf dot ke baad mashhoor ending (com, pk, org...) ho tab hi badalta
+hai — aam jumlay, commands aur code mode bilkul exact rehte hain.
+
 ## Spoken punctuation (v1.4)
 
 | Bolo | Action |

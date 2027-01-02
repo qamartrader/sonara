@@ -19,6 +19,7 @@ const modes = require('../modes/modes');
 const polish = require('../polish/polish');
 const numbers = require('../numbers/numbers');
 const punctuation = require('../punctuation/punctuation');
+const contacts = require('../contacts/contacts');
 
 let win = null;
 const executor = new Executor({
@@ -171,6 +172,19 @@ function maybePunctuation(text, mode) {
   return mode !== 'code' && loadPunctuation()
     ? punctuation.formatPunctuation(text) : text;
 }
+function contactsFile() {
+  const dir = path.join(app.getPath('documents'), 'Sonara');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'contacts.json');
+}
+function loadContacts() {
+  try { return contacts.parseStore(fs.readFileSync(contactsFile(), 'utf8')); }
+  catch { return true; }
+}
+function maybeContacts(text, mode) {
+  return mode !== 'code' && loadContacts()
+    ? contacts.formatContacts(text) : text;
+}
 function recordHistory(text, kind) {
   try {
     fs.writeFileSync(historyFile(),
@@ -205,7 +219,7 @@ async function runCommand(text) {
     const found = findSnippet(loadSnippets(), action.name);
     if (!found.ok) return { status: 'unsupported', action, reason: 'snippet_not_found' };
     const mode = loadMode();
-    const shaped = modes.applyMode(maybePunctuation(maybeNumbers(maybePolish(expandTemplate(found.text), mode), mode), mode), mode);
+    const shaped = modes.applyMode(maybeContacts(maybePunctuation(maybeNumbers(maybePolish(expandTemplate(found.text), mode), mode), mode), mode), mode);
     recordHistory(shaped, 'typed');
     return executor.execute({ type: 'type_text', text: shaped, raw: action.raw });
   }
@@ -294,6 +308,14 @@ async function runCommand(text) {
   if (action.type === 'punctuation_show') {
     return { status: 'punctuation_show', action, punctuation: loadPunctuation() };
   }
+  if (action.type === 'contacts_set') {
+    fs.writeFileSync(contactsFile(),
+      JSON.stringify({ contacts: action.contacts }, null, 2), 'utf8');
+    return { status: 'contacts_set', action, contacts: action.contacts };
+  }
+  if (action.type === 'contacts_show') {
+    return { status: 'contacts_show', action, contacts: loadContacts() };
+  }
   if (action.type === 'stats_show') {
     return { status: 'stats', action, stats: history.stats(loadHistory()) };
   }
@@ -302,9 +324,9 @@ async function runCommand(text) {
   if ((action.type === 'type_text' || action.type === 'clipboard_set') && action.text) {
     const mode = loadMode();
     // Code mode keeps identifiers exact: no dictionary, no formatting.
-    const fixed = modes.applyMode(maybePunctuation(maybeNumbers(maybePolish(
+    const fixed = modes.applyMode(maybeContacts(maybePunctuation(maybeNumbers(maybePolish(
       mode === 'code' ? action.text
-        : dictionary.applyDictionary(action.text, loadDictionary()), mode), mode), mode), mode);
+        : dictionary.applyDictionary(action.text, loadDictionary()), mode), mode), mode), mode), mode);
     recordHistory(fixed, action.type === 'clipboard_set' ? 'clipboard' : 'typed');
     return executor.execute({ ...action, text: fixed });
   }

@@ -287,6 +287,18 @@ function parseCommand(input) {
     return { ...base, type: 'punctuation_show' };
   }
 
+  // 0n) Smart contacts (v1.5.0): spoken email/website addresses in
+  // typed/copied/snippet text become real addresses, locally.
+  if (/^(?:contacts on karo|email format on karo|email on|ईमेल चालू करो|ای میل آن کرو)$/.test(text)) {
+    return { ...base, type: 'contacts_set', contacts: true };
+  }
+  if (/^(?:email band karo|contacts band karo|email format band karo|email off karo|email off|ईमेल बंद करो|ای میل بند کرو)$/.test(text)) {
+    return { ...base, type: 'contacts_set', contacts: false };
+  }
+  if (/^(?:email dikhao|contacts dikhao|email status|ईमेल दिखाओ|ای میل دکھاؤ)$/.test(text)) {
+    return { ...base, type: 'contacts_show' };
+  }
+
   // 0f) Voice editing (v0.6.0): dictation tools lead with undo/redo/save.
   // Anchored exact phrases only, parsed before risky verbs so
   // "akhri lafz mitao" edits text, while "file delete karo" stays risky.
